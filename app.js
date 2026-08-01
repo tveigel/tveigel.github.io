@@ -1,7 +1,7 @@
 const HOME = {
   lat: 48.13636,
   lng: 11.51178,
-  label: "Unsere Base",
+  label: "Schrobenhausener Straße 32, München-Laim",
 };
 
 const activities = [
@@ -97,14 +97,15 @@ const activities = [
     mapTime: "ca. 20 Min.",
     coords: [48.1527, 11.5925],
     mode: "transit",
-    youtubeId: "sPkBmLc3eVE",
-    image: "https://i.ytimg.com/vi/sPkBmLc3eVE/hqdefault.jpg",
-    imageAlt: "Surferinnen und Surfer auf der Eisbachwelle",
-    badge: "Eisbach-Video",
-    description: "Zur Eisbachwelle fahren, den Leuten beim Surfen zuschauen und danach durch den Englischen Garten laufen. Selber surfen müssen wir nicht.",
-    selection: "Eisbach anschauen und danach eine Runde durch den Englischen Garten.",
-    points: ["Eisbachwelle", "Englischer Garten", "Spaziergang"],
-    note: "Die Welle ist seit Mai 2026 wieder unter Sicherheitsauflagen freigegeben. Für uns ist Zuschauen ausdrücklich der Plan.",
+    youtubeId: "oqq090yK4qI",
+    youtubeTitle: "POV: im Eisbach schwimmen",
+    image: "https://i.ytimg.com/vi/oqq090yK4qI/hqdefault.jpg",
+    imageAlt: "Vorschau eines POV-Schwimmvideos aus dem Eisbach",
+    badge: "POV-Schwimmvideo",
+    description: "Im Eisbach treiben lassen und danach durch den Englischen Garten laufen. Im Video sieht man ungefähr, wie die Schwimmrunde aussieht.",
+    selection: "Im Eisbach treiben lassen und danach eine Runde durch den Englischen Garten.",
+    points: ["Eisbach schwimmen", "Englischer Garten", "POV-Video"],
+    note: "Nur bei gutem Wasserstand und wenn die Schwimmstrecke freigegeben ist. Ein- und Ausstieg vorher anschauen und nie alleine ins Wasser.",
     sourceUrl: "https://stadt.muenchen.de/news/eisbachwelle-wieder-zum-surfen-frei.html",
     sourceLabel: "Stadt München",
   },
@@ -259,12 +260,14 @@ const selectionTitle = document.querySelector("#selection-title");
 const selectionDescription = document.querySelector("#selection-description");
 const selectionLink = document.querySelector("#selection-link");
 const surpriseButton = document.querySelector("#surprise-button");
+const baseButton = document.querySelector("#base-button");
 
 let activeFilter = "all";
-let selectedId = activities[0].id;
+let selectedId = null;
 let map;
 let routeLine;
 let routeTimeMarker;
+let baseMarker;
 const markers = new Map();
 
 function directionsUrl(activity) {
@@ -281,13 +284,11 @@ function mediaMarkup(activity) {
   }
 
   if (activity.youtubeId) {
-    return `<iframe
-      src="https://www.youtube-nocookie.com/embed/${activity.youtubeId}"
-      title="Eisbachwelle in München auf YouTube"
-      loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-    ></iframe>`;
+    return `<a class="youtube-preview" href="https://www.youtube.com/watch?v=${activity.youtubeId}" target="_blank" rel="noreferrer" aria-label="${activity.youtubeTitle} auf YouTube öffnen">
+      <img src="${activity.image}" alt="${activity.imageAlt}" loading="lazy">
+      <span class="youtube-play" aria-hidden="true">▶</span>
+      <span class="youtube-label">${activity.youtubeTitle}<small>Auf YouTube öffnen ↗</small></span>
+    </a>`;
   }
 
   return `<img src="${activity.image}" alt="${activity.imageAlt}" loading="lazy">`;
@@ -352,6 +353,7 @@ function updateSelection(activity, fitMap = true) {
   selectionTitle.textContent = activity.title;
   selectionDescription.textContent = activity.selection;
   selectionLink.href = `#activity-${activity.id}`;
+  selectionLink.innerHTML = 'Mehr ansehen <span aria-hidden="true">↓</span>';
 
   if (!map) return;
 
@@ -360,8 +362,7 @@ function updateSelection(activity, fitMap = true) {
     marker.setIcon(markerIcon(markerActivity, id === activity.id));
   });
 
-  if (routeLine) routeLine.remove();
-  if (routeTimeMarker) routeTimeMarker.remove();
+  clearRoute();
 
   const destination = L.latLng(activity.coords[0], activity.coords[1]);
   const home = L.latLng(HOME.lat, HOME.lng);
@@ -393,6 +394,38 @@ function updateSelection(activity, fitMap = true) {
   }
 }
 
+function clearRoute() {
+  if (routeLine) {
+    routeLine.remove();
+    routeLine = null;
+  }
+  if (routeTimeMarker) {
+    routeTimeMarker.remove();
+    routeTimeMarker = null;
+  }
+}
+
+function showBase(fitMap = true) {
+  selectedId = null;
+  selectionImage.src = "assets/media/munich-invitation-hero.jpg";
+  selectionImage.alt = "Illustrierte Route zu unserer Wohnung in München-Laim";
+  selectionCategory.textContent = "Startpunkt";
+  selectionTravel.textContent = "München-Laim";
+  selectionTitle.textContent = "Unsere Base";
+  selectionDescription.textContent = "Schrobenhausener Straße 32. Von hier aus starten alle Zeiten und Routen auf der Karte.";
+  selectionLink.href = "#geschenk";
+  selectionLink.innerHTML = 'Zur Einladung <span aria-hidden="true">↑</span>';
+
+  if (!map) return;
+
+  markers.forEach((marker, id) => {
+    const activity = activities.find((item) => item.id === id);
+    marker.setIcon(markerIcon(activity, false));
+  });
+  clearRoute();
+  if (fitMap) map.setView([HOME.lat, HOME.lng], 17, { animate: true });
+}
+
 function applyFilter(filter) {
   activeFilter = filter;
   filterButtons.forEach((button) => {
@@ -415,9 +448,8 @@ function applyFilter(filter) {
   }
 
   const visible = visibleActivities();
-  if (!visible.some((activity) => activity.id === selectedId)) {
-    updateSelection(visible[0]);
-  }
+  if (filter === "all") showBase();
+  else updateSelection(visible[0]);
 }
 
 function initMap() {
@@ -428,18 +460,20 @@ function initMap() {
   }
 
   map = L.map(mapElement, {
-    scrollWheelZoom: false,
+    scrollWheelZoom: true,
     zoomControl: true,
-  }).setView([48.02, 11.33], 8);
+  }).setView([HOME.lat, HOME.lng], 17);
+  map.attributionControl.setPosition("topright");
 
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
 
-  L.marker([HOME.lat, HOME.lng], { icon: baseIcon(), zIndexOffset: 1000 })
+  baseMarker = L.marker([HOME.lat, HOME.lng], { icon: baseIcon(), zIndexOffset: 1000 })
     .addTo(map)
     .bindTooltip(HOME.label, { direction: "top", offset: [2, -34] });
+  baseMarker.on("click", () => showBase());
 
   activities.forEach((activity) => {
     const marker = L.marker(activity.coords, {
@@ -452,7 +486,7 @@ function initMap() {
     markers.set(activity.id, marker);
   });
 
-  updateSelection(activities[0]);
+  showBase(false);
 }
 
 filterButtons.forEach((button) => {
@@ -475,6 +509,11 @@ surpriseButton.addEventListener("click", () => {
   const activity = pool[Math.floor(Math.random() * pool.length)];
   updateSelection(activity);
   document.querySelector(".map-wrap").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+baseButton.addEventListener("click", () => {
+  if (activeFilter !== "all") applyFilter("all");
+  else showBase();
 });
 
 initMap();
