@@ -1,9 +1,9 @@
-# Site workspace
+# MUC × ISA
 
-This repository is ready for the next static site.
+Mobile birthday invitation for Isa, hosted as a static GitHub Pages site.
 
-The previous site is preserved in the Git branch
-`codex/archive-portfolio-2026-08-01`.
+The previous portfolio is preserved in the Git branch
+`codex/archive-portfolio-2026-08-01`. The site is intentionally marked
+`noindex` because it contains a personal home base and private photos.
 
-Add the new site at the repository root with an `index.html`. Pushing `main` will
-deploy it through GitHub Pages.
+Pushing `main` deploys the repository root through GitHub Pages.

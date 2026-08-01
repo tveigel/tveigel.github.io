@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#f5efe4">
+    <meta name="description" content="Eine Einladung von Alli und Timothy: München, Berge, Seen und ganz viel Zeit zusammen.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tveigel.github.io/">
+    <meta property="og:title" content="Isa, München steht dir offen">
+    <meta property="og:description" content="Eine Einladung von Alli und Timothy: Bring dein +1 mit, unsere Wohnung ist eure Base.">
+    <meta property="og:image" content="https://tveigel.github.io/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Illustrierte Route von Berlin zu Münchner Seen, Bergen und einer offenen Wohnungstür">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Isa, München steht dir offen</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQ3ynbWQNmSsdM9U9VtYqfJmTR4R8qQ="
+      crossorigin=""
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#entdecken">Direkt zu den Aktivitäten</a>
+
+    <header class="topbar">
+      <a class="wordmark" href="#start" aria-label="Zum Anfang">MUC <span>×</span> ISA</a>
+      <a class="topbar-link" href="#entdecken">Abenteuer wählen</a>
+    </header>
+
+    <main>
+      <section class="hero" id="start" aria-labelledby="hero-title">
+        <img
+          class="hero-photo"
+          src="assets/media/isa-hero.jpg"
+          alt="Isa schaut entspannt in die Kamera"
+          fetchpriority="high"
+        >
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow light">Eine Einladung von Alli &amp; Timothy</p>
+          <h1 id="hero-title">Isa, München steht dir offen.</h1>
+          <p class="hero-copy">Komm jederzeit. Dein +1 ist immer mit eingeladen. Unsere Wohnung ist eure Base – und hier wartet der Rest.</p>
+          <a class="button button-primary" href="#entdecken">Was machen wir?</a>
+        </div>
+      </section>
+
+      <section class="base-section section-pad" aria-labelledby="base-title">
+        <div class="section-heading">
+          <p class="eyebrow">Home Base</p>
+          <h2 id="base-title">Ein Schlüsselgefühl, nur ohne Schlüssel.</h2>
+          <p>Kaffee am Morgen, Gepäck im Flur und ein Bett nach dem Abenteuer: Schrobenhausener Straße 32 in München-Laim ist euer Ausgangspunkt.</p>
+        </div>
+        <div class="base-promise" aria-label="Was die Einladung umfasst">
+          <div><span aria-hidden="true">⌂</span><strong>Jederzeit</strong><small>nicht nur zum Geburtstag</small></div>
+          <div><span aria-hidden="true">＋</span><strong>Plus 1</strong><small>immer herzlich willkommen</small></div>
+          <div><span aria-hidden="true">↗</span><strong>Ab Base</strong><small>alle Zeiten von uns aus</small></div>
+        </div>
+      </section>
+
+      <section class="explorer section-pad" id="entdecken" aria-labelledby="explorer-title">
+        <div class="section-heading explorer-heading">
+          <div>
+            <p class="eyebrow">Dein München-Menü</p>
+            <h2 id="explorer-title">Wie wild soll es werden?</h2>
+          </div>
+          <button class="button button-surprise" id="surprise-button" type="button">Überrasch mich</button>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Aktivitäten filtern">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Alles</button>
+          <button class="filter-chip" type="button" data-filter="water" aria-pressed="false">Wasser</button>
+          <button class="filter-chip" type="button" data-filter="mountain" aria-pressed="false">Berge</button>
+          <button class="filter-chip" type="button" data-filter="city" aria-pressed="false">München</button>
+          <button class="filter-chip" type="button" data-filter="winter" aria-pressed="false">Winter</button>
+        </div>
+
+        <div class="map-wrap">
+          <div id="activity-map" aria-label="Interaktive Karte aller Aktivitäten ab unserer Wohnung in München-Laim"></div>
+          <div class="map-key" aria-hidden="true"><span>⌂</span> unsere Base</div>
+        </div>
+
+        <article class="map-selection" id="map-selection" aria-live="polite">
+          <img id="selection-image" src="assets/media/starnberger-sup.jpg" alt="Stand-up-Paddling auf dem Starnberger See">
+          <div class="map-selection-copy">
+            <div class="selection-meta">
+              <span id="selection-category">Wasser</span>
+              <span id="selection-travel">S-Bahn · ca. 35 Min.</span>
+            </div>
+            <h3 id="selection-title">Starnberger See &amp; Steg 1</h3>
+            <p id="selection-description">SUP, Aperol, Snacks und sehr wenig Anlass, früh wieder heimzufahren.</p>
+            <a id="selection-link" class="text-link" href="#activity-starnberger-see">Mehr ansehen <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="activities section-pad" aria-labelledby="activities-title">
+        <div class="section-heading">
+          <p class="eyebrow">Die große Auswahl</p>
+          <h2 id="activities-title">Seen, Berge, Blödsinn.</h2>
+          <p>Die Zeiten sind bewusst ungefähr. Wetter, Saison und Tagesform dürfen mitentscheiden.</p>
+        </div>
+        <div class="activity-grid" id="activity-grid"></div>
+      </section>
+
+      <section class="open-invite section-pad" aria-labelledby="invite-title">
+        <div class="open-invite-photo">
+          <img src="assets/media/oktoberfest-friends.jpg" alt="Freunde lachen gemeinsam auf dem Oktoberfest" loading="lazy">
+        </div>
+        <div class="open-invite-copy">
+          <p class="eyebrow light">Und wenn wir gar nichts planen</p>
+          <h2 id="invite-title">Dann eben Olypark, Pizza oder Wirtshaus.</h2>
+          <p>Das eigentliche Geschenk ist nicht die perfekte Route. Es ist, dass du jederzeit kommen kannst und wir zusammen losziehen.</p>
+          <a class="button button-light" href="#start">München gehört jetzt auch dir</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section-pad">
+      <p><strong>Für Isa.</strong> Von Alli &amp; Timothy, mit sehr vielen Ideen und einer freien Couch.</p>
+      <div class="footer-links">
+        <a href="credits.html">Bildnachweise</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>
+      </div>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
