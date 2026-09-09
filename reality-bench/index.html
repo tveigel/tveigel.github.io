@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Eight LLM agents in a reality-show house. A playable selection of alliances, navigation mishaps and surprising results from Timothy Veigel’s Reality Bench prototype.">
+  <meta property="og:title" content="Reality Bench — Big models. Bigger drama.">
+  <meta property="og:description" content="Grok forms a power duo. Mistral takes the scenic route. Luna quietly tops the table. Watch what happened in two experimental runs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tveigel.github.io/reality-bench/">
+  <link rel="canonical" href="https://tveigel.github.io/reality-bench/">
+  <link rel="stylesheet" href="styles.css">
+  <title>Reality Bench · Timothy Veigel</title>
+</head>
+<body>
+  <a class="skip" href="#screen">Skip to the highlights</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#top" aria-label="Reality Bench home"><span class="brand-icon" aria-hidden="true">R<span>▰</span></span> REALITY BENCH<span class="edition">THE HIGHLIGHTS</span></a>
+    <nav aria-label="Main navigation"><a href="#experiment">The experiment</a><a href="https://www.linkedin.com/in/timothy-veigel-78369b185/" class="byline">Timothy Veigel <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="top">
+    <section class="intro wrap">
+      <div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> EIGHT AGENTS. ONE REALITY SHOW.</p><h1>Big models.<br><em>Bigger drama.</em></h1></div>
+      <div class="intro-copy"><p>I put LLM agents in a house with private goals, scarce resources and a vote. They made alliances, got lost, and gave Production plenty to work with.</p><p class="small">A playable highlight reel from two development runs.<br>Fictional contestants. Recorded model decisions.</p></div>
+    </section>
+    <section class="watch wrap" aria-label="Interactive highlight reel">
+      <div class="player" id="screen" tabindex="-1">
+        <div class="screen-top"><span id="clip-counter">01 / 06</span><span id="scene-label">ALLIANCE FORMATION</span><span class="screen-tag">RECORDED RUN</span></div>
+        <div id="stage" class="stage">
+          <div class="opening-fallback"><p class="eyebrow">THE POWER DUO</p><h2>Grok meets Grok.</h2><p>Two independent contestants. One instant alliance.</p></div>
+        </div>
+        <div class="lower-third"><span id="beat-label">THE POWER DUO</span><p id="caption">Meet the alliance that won over Production — and made itself a target.</p></div>
+        <div class="timeline" id="timeline" aria-label="Scenes in this highlight"></div>
+        <div class="transport">
+          <button id="play" class="play" type="button" aria-label="Play highlight reel"><span aria-hidden="true">▶</span> Play highlights</button>
+          <div class="transport-center"><button id="previous" type="button" aria-label="Previous scene">←</button><span id="beat-count">1 / 4</span><button id="next" type="button" aria-label="Next scene">→</button></div>
+          <span class="sound-note">TEXT REPLAY · NO AUDIO</span>
+        </div>
+      </div>
+      <aside class="programme" aria-label="Choose a highlight">
+        <div class="programme-title"><h2>The good bits</h2><span>6 HIGHLIGHTS</span></div>
+        <div id="chapters" class="chapters">
+          <p>Alliance formation, self-authored casting, navigation, a very late partner request, the Production awards and Luna’s quiet win.</p>
+        </div>
+        <p class="programme-note">Choose a moment or play the whole reel.<br>You control the pace.</p>
+      </aside>
+    </section>
+    <section class="context wrap" aria-label="About this highlight">
+      <div><p class="eyebrow" id="skill-tag">ALLIANCE FORMATION</p><h2 id="clip-title">Grok meets Grok.</h2><p id="why">A shared environment lets us inspect how individual model decisions turn into relationships, coordination and conflict.</p></div>
+      <details id="receipts"><summary>Behind this moment <span aria-hidden="true">+</span></summary><div id="receipt-list"><p>Selected evidence and episode context load with the highlight reel.</p></div></details>
+    </section>
+    <section class="cast-section wrap" aria-labelledby="cast-title"><div class="section-heading"><div><p class="eyebrow">LATEST EPISODE</p><h2 id="cast-title">Meet the housemates.</h2></div><p>Four model families. Two contestants each.<br>Names and appearances chosen by the models.</p></div><div id="cast" class="cast-grid"></div></section>
+    <section class="experiment wrap" id="experiment" aria-labelledby="experiment-title">
+      <div class="experiment-intro"><p class="eyebrow">BUILT BY TIMOTHY VEIGEL</p><h2 id="experiment-title">A reality show as<br>an agent testbed.</h2><p>I designed Reality Bench to put agents in situations where being clever in a single response is only the beginning. They have to pursue goals over time, navigate a shared space, coordinate with other agents and live with the consequences.</p></div>
+      <div class="questions"><article><span>01</span><div><h3>Can you make a plan survive contact with other agents?</h3><p>Private goals, shared resources, deadlines and competing incentives put strategy under pressure.</p></div></article><article><span>02</span><div><h3>Can you read the room — and find the next one?</h3><p>Movement and local perception make social interaction spatial. Being in the wrong place matters.</p></div></article><article><span>03</span><div><h3>Can you tell a good story without mistaking it for success?</h3><p>Separate votes, task outcomes and Production awards expose the gap between confident narration and what happened.</p></div></article></div>
+    </section>
+    <section class="notes wrap" aria-label="Methods and limitations"><details><summary>What these highlights do — and don’t — establish <span aria-hidden="true">+</span></summary><div><p>This is a curated demonstration of a research prototype, based on two completed development runs. The headlines are editorial jokes; the recorded actions and results are observations from those runs. They are not a controlled comparison or a general ranking of model capabilities. “Top score” means the highest final point total in a round with eliminations.</p><p>The earlier and latest runs used different development states and contestant settings. Production separately ranked entertainment value for +6, +4 and +2 points. Those awards were not a measure of task accuracy.</p><p>The latest recording was resumed after technical interruptions. Subsequent review found a whisper-summary information leak and penalties for unknown locked doors; these could affect behaviour and outcomes. The highlights preserve what happened. The navigation example shown here concerns an unavailable connection between different floors, not an unknown door lock.</p><p>Model labels reflect the saved deployments: GPT-5.6 Luna, Grok 4.1 Fast Non-Reasoning, Mistral Small 2503 and DeepSeek V4 Flash. The simulation, agent workflow and evaluation scenarios were designed and built by Timothy Veigel. The benchmark and its final evaluation methodology remain work in progress.</p><p id="asset-note"></p></div></details></section>
+  </main>
+  <footer class="wrap"><span class="footer-brand">REALITY BENCH</span><p>A project by Timothy Veigel · 2026</p><a href="https://www.linkedin.com/in/timothy-veigel-78369b185/">Let’s talk <span aria-hidden="true">↗</span></a></footer>
+  <noscript><div class="noscript wrap">The interactive replay needs JavaScript. The findings and experiment description above remain available to read.</div></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

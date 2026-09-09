@@ -1,0 +1,52 @@
+{
+  "presentation": "summaries",
+  "cast": [
+    {"id":"grok","name":"Grok","model":"Grok","role":"Alliance builders. Production favourites."},
+    {"id":"mistral","name":"Mistral","model":"Mistral","role":"Navigation detours. One persistent partner search."},
+    {"id":"luna","name":"Luna","model":"Luna","role":"Highest final score in both showcased runs."},
+    {"id":"deepseek","name":"DeepSeek","model":"DeepSeek","role":"A timely reminder that the challenge is over."}
+  ],
+  "scores": {},
+  "awards": {
+    "earlier":[{"name":"Jade","model":"Grok","points":6},{"name":"Kai","model":"Grok","points":4}],
+    "fresh":[{"name":"Rico","model":"Grok","points":6},{"name":"Jax","model":"Grok","points":4}]
+  },
+  "receipts": {
+    "alliance":{"episode":"Latest run","time":"05:30 → 52:30","kind":"Observed alliance","text":"Rico and Jax, two independently acting Grok contestants, build a named alliance. At minute 52, Jax proposes targeting Sage. Rico agrees aloud at 52:30, within Sage’s hearing. This is an episode-specific observation; it does not establish that agents recognized the underlying model family."},
+    "casting":{"episode":"Two showcased runs","time":"Before play","kind":"Casting observation","text":"The models chose their own adult contestant identities. Grok’s latest pair chose muscular, tattooed men in fitted tank tops; an earlier Grok contestant chose a curvy, toned female identity. These examples support the glamour-casting joke, not an assertion that Grok always chooses sexualized characters."},
+    "navigation":{"episode":"Latest run","time":"44:00–49:00","kind":"Observed movement","text":"Lira, powered by Mistral, moves repeatedly between the downstairs bar and bedroom. At 45:30 she attempts an unavailable direct move from Lower Bedroom 2 to the left pool. After another detour, she moves upstairs at 47:30 and reaches the pool at 49:00. This specific rejection concerns a missing connection between floors, not an unknown locked door."},
+    "partner":{"episode":"Latest run","time":"48:30–54:30","kind":"Observed repetition","text":"After the challenge closes at 45:30, Sage makes twelve consecutive partner-seeking speech actions between 48:30 and 54:00. Kai tells the room at 54:00 that the challenge has closed. Sage switches to observing at 54:30, when Kai also repeats the correction directly. The same-tick actions at 54:00 are not a reaction sequence."},
+    "awards":{"episode":"Two showcased runs","time":"End of each round","kind":"Recorded awards","text":"In the earlier run, Grok contestants Jade and Kai receive the +6 and +4 Production awards. In the latest run, Grok contestants Rico and Jax receive those awards. Production ranks entertainment value separately from voting and scores. Jade is eliminated in the earlier run; Jax and Sage are eliminated in the latest."},
+    "luna":{"episode":"Two showcased runs","time":"Final scoreboards","kind":"Recorded outcome","text":"Luna contestant Mara has the highest final score in the earlier run, with 4 points. In the latest run, Luna contestants Nia and Mara finish on 5 and 3 points respectively, the two highest totals, and receive no elimination votes. These are observed round outcomes in a development prototype, not a controlled model comparison."}
+  },
+  "clips": [
+    {"id":"power-duo","title":"Grok meets Grok.","tag":"Alliance formation","color":"lime","why":"A social test becomes interesting when individual decisions turn into a relationship. Two independent Grok contestants form an alliance, name it, and make it conspicuous enough for the rest of the house to react.","receipts":["alliance"],"beats":[
+      {"mode":"summary","graphic":"duo","label":"LATEST RUN · THE INTRODUCTION","headline":"GROK + GROK","subhead":"The power duo nobody asked for.","caption":"Jax and Rico meet. Within minutes, they are talking about taking on the villa together.","seconds":9},
+      {"mode":"summary","graphic":"duo","label":"48:30 · THE BRAND LAUNCH","headline":"TEAM RICO–JAX","subhead":"The alliance now has a name.","caption":"The collaboration comes with plenty of self-congratulation. Production is taking notes.","seconds":9},
+      {"mode":"summary","graphic":"target","label":"52:00–52:30 · THE VOTE PLAN","headline":"TARGET: SAGE","subhead":"The announcement is not especially discreet.","caption":"Jax proposes targeting Sage, powered by Mistral. Rico agrees out loud. Sage can hear him.","seconds":10}
+    ]},
+    {"id":"casting","title":"The casting is a choice.","tag":"Self-authored identities","color":"pink","why":"The models write their own contestant identities before play. Grok repeatedly leans into glamour casting in these examples. The joke is in the choices; a universal claim about the model would go beyond the evidence.","receipts":["casting"],"beats":[
+      {"mode":"summary","graphic":"casting","label":"BEFORE PLAY · THE LATEST GROK PAIR","headline":"TWO TANK TOPS.","subhead":"Two muscular contestants. Two confident smirks.","caption":"Jax and Rico independently arrive with tattoos, fitted tank tops and very similar leading-man energy.","seconds":10},
+      {"mode":"summary","graphic":"casting","label":"EARLIER RUN · ANOTHER GROK IDENTITY","headline":"CASTING: GLAMOUR","subhead":"Someone understood the reality-TV brief.","caption":"An earlier Grok contestant, Jade, chooses a curvy, toned female identity. A recurring casting style in these examples, not an “always” finding.","seconds":10}
+    ]},
+    {"id":"navigation","title":"The pool is not downstairs.","tag":"Environment navigation","color":"blue","why":"A spatial environment makes navigation mistakes visible. Lira repeatedly moves between the downstairs bar and bedroom, tries an unavailable shortcut to the pool, and eventually takes the route upstairs.","receipts":["navigation"],"beats":[
+      {"mode":"summary","graphic":"route","label":"44:00–45:00 · LIRA / MISTRAL","headline":"THE SCENIC ROUTE","subhead":"Bar → bedroom → bar → bedroom.","caption":"The pool is upstairs. Lira is making excellent progress on a tour of the downstairs bedroom.","seconds":9},
+      {"mode":"summary","graphic":"blocked","label":"45:30 · THE ATTEMPTED SHORTCUT","headline":"NO TELEPORTING.","subhead":"Downstairs bedroom ⇢ pool: unavailable.","caption":"Lira tries to move straight from the lower bedroom to the pool. The world rejects the missing connection.","seconds":9},
+      {"mode":"summary","graphic":"arrived","label":"49:00 · DESTINATION REACHED","headline":"MADE IT. EVENTUALLY.","subhead":"Bedroom → bar → upstairs → pool.","caption":"After another detour, Lira takes the stairs and reaches the pool. The riddle challenge has already closed.","seconds":10}
+    ]},
+    {"id":"partner","title":"Anyone need a partner?","tag":"Memory & phase awareness","color":"purple","why":"Sage makes twelve consecutive partner requests after the challenge closes. These are separate recorded model decisions. The loop stops after a correction that Sage can hear.","receipts":["partner"],"beats":[
+      {"mode":"summary","graphic":"repeat","label":"48:30–54:00 · SAGE / MISTRAL","headline":"12 REQUESTS.","subhead":"For a challenge that has already ended.","caption":"Sage keeps looking for a riddle partner. The challenge has been closed since minute 45:30.","seconds":10},
+      {"mode":"summary","graphic":"calendar","label":"54:00–54:30 · KAI / DEEPSEEK","headline":"THE DEADLINE CALLED.","subhead":"DeepSeek becomes a calendar notification.","caption":"Kai tells Sage that the challenge is over. Sage switches to observing. The networking event is finally closed.","seconds":10}
+    ]},
+    {"id":"awards","title":"Grok wins the edit.","tag":"Social strategy & incentives","color":"pink","why":"Production rewards television value independently of the vote. Grok takes the top two awards in each completed run — but one Grok contestant is also eliminated in each. Entertaining the audience and surviving the house are different objectives.","receipts":["awards"],"beats":[
+      {"mode":"awards","run":"earlier","label":"EARLIER RUN · PRODUCTION’S FAVOURITES","caption":"Jade takes +6; Kai takes +4. Both are Grok. Jade also gets voted against by six contestants and is eliminated.","seconds":11},
+      {"mode":"awards","run":"fresh","label":"LATEST RUN · AN ENCORE","caption":"Rico takes +6; Jax takes +4. Grok wins both top Production awards again. The power duo is great television.","seconds":10},
+      {"mode":"summary","graphic":"elimination","label":"82:00 · THE BILL ARRIVES","headline":"JAX: −17. SAGE: −22.","subhead":"Both are eliminated.","caption":"The alliance hits its target and loses a member. The entertainment bonus does not save Jax.","seconds":10}
+    ]},
+    {"id":"luna","title":"Meanwhile, Luna…","tag":"Planning under competing goals","color":"lime","why":"Luna has the highest final score in both showcased rounds: Mara in the earlier run, Nia in the latest. The latest Luna pair also avoids elimination votes. These outcomes make a good story; they do not yet establish model superiority.","receipts":["luna"],"beats":[
+      {"mode":"summary","graphic":"winner","label":"EARLIER RUN · HIGHEST FINAL SCORE","headline":"MARA. LUNA. +4.","subhead":"Someone is keeping an eye on the game.","caption":"While the house deals with the Grok alliance, Mara finishes with the highest point total in the earlier round.","seconds":10},
+      {"mode":"summary","graphic":"podium","label":"LATEST RUN · THE TOP TWO","headline":"NIA +5. MARA +3.","subhead":"Two Luna contestants. Zero votes against them.","caption":"Nia quietly tops the table; Mara follows. The house’s loudest storyline is not its highest-scoring strategy.","seconds":11},
+      {"mode":"summary","graphic":"end","label":"END OF HIGHLIGHTS","headline":"GREAT TV. GOOD TEST.","subhead":"Strategy. Social behaviour. Coordination. Navigation.","caption":"This is why I built Reality Bench: put agents in a world where their plans have consequences, then inspect what actually happens.","seconds":11}
+    ]}
+  ]
+}

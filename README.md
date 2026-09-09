@@ -1,9 +1,7 @@
-# MUC × ISA
+# Timothy Veigel · Reality Bench
 
-Mobile birthday invitation for Isa, hosted as a static GitHub Pages site.
+Public, static demonstration of selected observations from two development runs of Reality Bench. The simulation source repository remains private.
 
-The previous portfolio is preserved in the Git branch
-`codex/archive-portfolio-2026-08-01`. The site is intentionally marked
-`noindex` because it contains a personal home base and private photos.
+The showcase lives at `/reality-bench/`; the root redirects there. Pushes to `main` deploy an explicit allowlist of website files through GitHub Pages. Original private replays, prompts, memory, telemetry and repository files are not deployment inputs.
 
-Pushing `main` deploys the repository root through GitHub Pages.
+Serve locally with `python3 -m http.server 8000` and open `/reality-bench/`. There is no build step and no backend.

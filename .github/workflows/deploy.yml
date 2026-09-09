@@ -28,13 +28,18 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Verify site entry point
-        run: test -f index.html
+      - name: Prepare public website
+        run: |
+          test -f reality-bench/index.html
+          test -f reality-bench/data.json
+          mkdir -p _site
+          cp index.html robots.txt _site/
+          cp -R reality-bench _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
