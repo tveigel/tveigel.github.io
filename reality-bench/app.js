@@ -1,158 +1,212 @@
-const $ = (id) => document.getElementById(id);
-const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const colors = {lime:'#d6ff62',pink:'#ff80bd',blue:'#81bcff',purple:'#c6a4ff'};
-let data, cast, clipIndex = 0, beatIndex = 0, playing = false, elapsed = 0, lastTime = 0;
+import { clock, houseClock, flatten, cueAt, advance, cueProgress } from './player-core.mjs';
 
-export function advancePosition(clips, clip, beat, direction = 1) {
-  if (direction < 0) {
-    if (beat > 0) return {clip, beat:beat-1, ended:false};
-    if (clip > 0) return {clip:clip-1, beat:clips[clip-1].beats.length-1, ended:false};
-    return {clip:0, beat:0, ended:false};
-  }
-  if (beat+1 < clips[clip].beats.length) return {clip, beat:beat+1, ended:false};
-  if (clip+1 < clips.length) return {clip:clip+1, beat:0, ended:false};
-  return {clip, beat, ended:true};
-}
+const $ = selector => document.querySelector(selector);
+const playButton = $('#play');
+const restartButton = $('#restart');
+const slider = $('#progress');
+const speedSelect = $('#speed');
+const status = $('#play-status');
+const map = $('#house-map');
+const offstage = $('#map-offstage');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const escapeHTML = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function portraits(ids, speaker) {
-  return `<div class="portraits">${ids.map(id => {
-    const a = cast[id];
-    return `<div class="portrait-slot ${id === speaker ? 'speaking' : ''}"><img src="${escapeHTML(a.image)}" alt="${escapeHTML(a.name)}, a fictional AI-generated contestant" width="640" height="640"><div class="portrait-name">${escapeHTML(a.name)}<span>${escapeHTML(a.model)}</span></div></div>`;
-  }).join('')}</div>`;
-}
-function quoteCard(beat) {
-  const r = data.receipts[beat.quote];
-  if (!r) return '';
-  const who = beat.speaker ? cast[beat.speaker].name : r.speaker || 'Recorded event';
-  return `<div class="quote-card"><p class="quote-speaker">${escapeHTML(who)}</p><blockquote>“${escapeHTML(r.text)}”</blockquote><p class="quote-meta">${escapeHTML(r.kind || 'Recorded dialogue')}</p></div>`;
-}
-function scores(run) {
-  const rows = data.scores[run];
-  return `<div class="score-scene"><h3>Quietly top of the table.</h3>${rows.map(a => `<div class="score-row ${a.score >= 0 ? 'positive' : ''} ${a.eliminated ? 'eliminated' : ''}"><span>${escapeHTML(a.name)}</span><span class="model">${escapeHTML(a.model)}</span><span class="score-bar"><i style="width:${Math.max(2,Math.abs(a.score)/22*100)}%"></i></span><strong>${a.score>0?'+':''}${a.score}</strong></div>`).join('')}<p class="score-legend">Final points · pink names indicate elimination · bar length shows magnitude</p></div>`;
-}
-function awards(run) {
-  const a = data.awards[run];
-  return `<div class="award-scene"><p class="eyebrow">${run==='earlier'?'EARLIER':'LATEST'} RUN · PRODUCTION AWARDS</p><h3>Great television. Two Groks.</h3><div class="award-grid">${a.map((x,i)=>`<article class="award-tile"><span>${i===0?'FIRST':'SECOND'} PLACE</span><h4>${escapeHTML(x.name)}</h4><p>${escapeHTML(x.model)}</p><strong>+${x.points}</strong></article>`).join('')}</div><p>Entertainment-value bonuses, awarded separately from the house vote.</p></div>`;
-}
-function mapScene(beat) {
-  const loc = data.locations[beat.mapPosition];
-  const target = beat.mapTarget && data.locations[beat.mapTarget];
-  return `<div class="map-scene"><div class="map-frame"><img src="assets/villa.webp" alt="The recorded villa layout: bedrooms and bar downstairs; living room and pool upstairs" width="1536" height="1024"><span class="map-token" style="left:${loc.x}%;top:${loc.y}%"><img src="${cast.lira.image}" alt="Lira's recorded location"></span>${target?`<span class="map-token target" style="left:${target.x}%;top:${target.y}%" aria-label="Attempted destination">×</span>`:''}<p class="map-location">Lira · ${escapeHTML(loc.label)}${target?' → attempted pool shortcut':''}</p></div></div>`;
-}
-function summaryScene(b) {
-  const graphics={
-    duo:'<div class="duo-diagram"><span>JAX<small>GROK</small></span><b aria-hidden="true">↔</b><span>RICO<small>GROK</small></span></div>',
-    target:'<div class="duo-diagram"><span>JAX + RICO<small>GROK ALLIANCE</small></span><b aria-hidden="true">→</b><span>SAGE<small>MISTRAL</small></span></div>',
-    casting:'<div class="casting-diagram"><span>THE LOOK<small>Muscles & tank tops</small></span><span>THE EXPRESSION<small>The confident smirk</small></span></div>',
-    route:'<div class="route-diagram"><span>Bar</span><b>→</b><span>Bedroom</span><b>→</b><span>Bar</span><b>→</b><span>Bedroom</span></div>',
-    blocked:'<div class="route-diagram"><span>Lower bedroom</span><b class="blocked">×</b><span>Pool</span></div>',
-    arrived:'<div class="route-diagram"><span>Bedroom</span><b>→</b><span>Bar</span><b>→</b><span>Upstairs</span><b>→</b><span>Pool</span></div>',
-    repeat:'<div class="repeat-diagram" aria-label="Twelve consecutive requests">'+Array.from({length:12},(_,i)=>`<span>${String(i+1).padStart(2,'0')}</span>`).join('')+'</div>',
-    calendar:'<div class="duo-diagram"><span>45:30<small>CHALLENGE CLOSED</small></span><b>→</b><span>54:30<small>SEARCH STOPS</small></span></div>',
-    elimination:'<div class="duo-diagram"><span>JAX<small>ELIMINATED · GROK</small></span><b>+</b><span>SAGE<small>ELIMINATED · MISTRAL</small></span></div>',
-    winner:'<div class="winner-diagram"><span>01</span><div>MARA VALE<small>LUNA · EARLIER RUN</small></div><strong>+4</strong></div>',
-    podium:'<div class="podium-diagram"><div><span>01</span><strong>NIA</strong><b>+5</b></div><div><span>02</span><strong>MARA</strong><b>+3</b></div></div>',
-    end:'<div class="route-diagram"><span>Plan</span><b>→</b><span>Act</span><b>→</b><span>Interact</span><b>→</b><span>Inspect</span></div>'
-  };
-  return `<div class="summary-scene"><span class="summary-kicker">A SUMMARY OF RECORDED DECISIONS</span><h3>${escapeHTML(b.headline)}</h3><p>${escapeHTML(b.subhead)}</p>${graphics[b.graphic]||''}</div>`;
-}
-function renderStage() {
-  const c = data.clips[clipIndex], b = c.beats[beatIndex];
-  let body;
-  if (b.mode==='summary') body=summaryScene(b);
-  else if (b.mode==='scores') body=scores(b.run);
-  else if (b.mode==='awards') body=awards(b.run);
-  else if (b.mode==='map') body=mapScene(b);
-  else if (b.mode==='result') body=portraits(b.cast)+`<div class="result-card"><div><p>Jax · Grok</p><strong>−17</strong><span>Eliminated</span></div><div><p>Sage · Mistral</p><strong>−22</strong><span>Eliminated</span></div></div>`;
-  else if (b.mode==='casting') body=portraits(b.cast)+`<div class="cast-summary"><p class="eyebrow">EARLIER RUN · GROK’S SELF-AUTHORED CASTING</p><h3>“${escapeHTML(data.receipts[b.quote].text)}”</h3><p>Jade Rivera’s chosen physique.</p><small>Current-run portraits shown in the background.</small></div>`;
-  else body=portraits(b.cast,b.speaker)+quoteCard(b);
-  $('stage').innerHTML=body;
-  $('clip-counter').textContent=`${String(clipIndex+1).padStart(2,'0')} / ${String(data.clips.length).padStart(2,'0')}`;
-  $('scene-label').textContent=c.tag.toUpperCase();
-  $('beat-label').textContent=b.label;
-  $('caption').textContent=b.caption;
-  $('beat-count').textContent=`${beatIndex+1} / ${c.beats.length}`;
-  $('timeline').innerHTML=c.beats.map((x,i)=>`<button type="button" data-beat="${i}" class="${i===beatIndex?'active':i<beatIndex?'done':''}" aria-label="Scene ${i+1}: ${escapeHTML(x.label)}" ${i===beatIndex?'aria-current="step"':''}></button>`).join('');
-  $('previous').disabled=clipIndex===0 && beatIndex===0;
-  $('next').disabled=clipIndex===data.clips.length-1 && beatIndex===c.beats.length-1;
-  $('clip-title').textContent=c.title;
-  $('skill-tag').textContent=c.tag.toUpperCase();
-  $('why').textContent=c.why;
-  document.documentElement.style.setProperty('--accent',colors[c.color]);
-  document.querySelectorAll('.chapter').forEach((el,i)=>{
-    el.classList.toggle('active',i===clipIndex);
-    el.setAttribute('aria-pressed',String(i===clipIndex));
-  });
-  renderReceipts(c);
-  updatePlayButton();
-}
-function renderReceipts(c) {
-  $('receipt-list').innerHTML=`<p class="evidence-label">Selected observations. Times refer to the simulation clock. Captions are editorial commentary.</p>${c.receipts.map(key=>{
-    const r=data.receipts[key];
-    return `<article><strong>${escapeHTML(r.episode)} · ${escapeHTML(r.time)} · ${escapeHTML(r.speaker||r.kind)}</strong><p>${escapeHTML(r.text)}</p></article>`;
-  }).join('')}`;
-}
-function updatePlayButton() {
-  $('play').innerHTML=playing?'<span aria-hidden="true">Ⅱ</span> Pause':'<span aria-hidden="true">▶</span> Play highlights';
-  $('play').setAttribute('aria-label',playing?'Pause highlight reel':'Play highlight reel');
-}
-function choose(clip,beat=0) {
-  clipIndex=clip;beatIndex=beat;elapsed=0;lastTime=0;
-  $('receipts').open=false;
-  renderStage();
-}
-function step(direction) {
-  const pos=advancePosition(data.clips,clipIndex,beatIndex,direction);
-  if(pos.ended){playing=false;updatePlayButton();return;}
-  choose(pos.clip,pos.beat);
-}
-function togglePlay() {
-  if(!playing && clipIndex===data.clips.length-1 && beatIndex===data.clips.at(-1).beats.length-1 && elapsed>=data.clips.at(-1).beats.at(-1).seconds*1000)choose(0);
-  playing=!playing;lastTime=0;updatePlayButton();
-}
-function tick(now) {
-  if(playing){
-    if(lastTime)elapsed+=Math.min(now-lastTime,250);
-    lastTime=now;
-    const duration=data.clips[clipIndex].beats[beatIndex].seconds*1000;
-    const current=$('timeline').querySelector('.active');
-    current?.style.setProperty('--progress',`${Math.min(100,elapsed/duration*100)}%`);
-    if(elapsed>=duration)step(1);
-  }else lastTime=0;
-  requestAnimationFrame(tick);
-}
-async function init() {
-  try {
-    const response=await fetch('data.json');
-    if(!response.ok)throw new Error('Highlight data unavailable');
-    data=await response.json();cast=Object.fromEntries(data.cast.map(a=>[a.id,a]));
-    $('chapters').innerHTML=data.clips.map((c,i)=>`<button type="button" class="chapter" data-clip="${i}" aria-pressed="${i===0}"><span class="chapter-number">${String(i+1).padStart(2,'0')}</span><span class="chapter-copy"><strong>${escapeHTML(c.title)}</strong><span>${escapeHTML(c.tag)}</span></span><span class="chapter-mark" aria-hidden="true">▶</span></button>`).join('');
-    if(data.presentation==='summaries'){
-      $('cast-title').textContent='The models in the house.';
-      $('cast').classList.add('model-grid');
-      $('cast').innerHTML=data.cast.map((a,i)=>`<article class="model-card"><span class="eyebrow">0${i+1} · TWO CONTESTANTS</span><h3>${escapeHTML(a.name)}</h3><p>${escapeHTML(a.role)}</p></article>`).join('');
-      $('asset-note').textContent='This public demo uses editorial summaries of the selected findings. It does not publish contestant portraits, verbatim dialogue, raw logs, prompts, private memory or telemetry. The source repository remains private.';
-      document.querySelector('.sound-note').textContent='GUIDED RECAP · NO AUDIO';
-    }else{
-      $('cast').innerHTML=data.cast.map(a=>`<article class="cast-card"><div class="cast-image"><img src="${escapeHTML(a.image)}" alt="${escapeHTML(a.name)}, fictional AI-generated portrait" width="640" height="640" loading="lazy"><span>${escapeHTML(a.model)}</span></div><h3>${escapeHTML(a.name)}</h3><p>${escapeHTML(a.role)}</p></article>`).join('');
-      $('asset-note').textContent='Portraits are AI-generated depictions of fictional adult contestants, based on their self-authored appearances. This page contains a small, selected set of public-facing excerpts; the source repository remains private.';
+async function main() {
+  const response = await fetch('data.json');
+  if (!response.ok) throw new Error(`Replay data returned ${response.status}`);
+  const data = await response.json();
+  const cast = Object.fromEntries(data.cast.map(a => [a.id, a]));
+  const beats = flatten(data.chapters);
+  const byId = Object.fromEntries(beats.map(b => [b.id, b]));
+  const elements = Object.fromEntries(beats.map(b => [b.id, document.getElementById(b.id)]));
+  let position = 0, playing = false, active = null, previousFrame = null;
+  let raf = null, speed = Number(speedSelect.value), scrollReadyAt = 0;
+  let manualScrollTimer = null;
+
+  function drawMap(beat) {
+    const state = beat.state;
+    if (!state || beat.kind === 'casting' || beat.label === 'Private closing interview') {
+      map.setAttribute('viewBox', '0 0 1536 1024');
+      map.innerHTML = '<title id="map-title">The original villa map</title><image href="assets/villa.webp" width="1536" height="1024" opacity=".55"/>';
+      offstage.hidden = false;
+      offstage.textContent = !state ? 'Previous recording · different cast' : beat.kind === 'casting' ? 'Casting · before entering the villa' : 'Private closing interview · not heard by the house';
+      return;
     }
-    $('chapters').addEventListener('click',e=>{const button=e.target.closest('[data-clip]');if(button)choose(Number(button.dataset.clip));});
-    $('timeline').addEventListener('click',e=>{const button=e.target.closest('[data-beat]');if(button)choose(clipIndex,Number(button.dataset.beat));});
-    $('play').addEventListener('click',togglePlay);
-    $('next').addEventListener('click',()=>step(1));$('previous').addEventListener('click',()=>step(-1));
-    $('screen').addEventListener('keydown',e=>{
-      if(e.target.closest('button,a,summary,input'))return;
-      if(e.code==='Space'){e.preventDefault();togglePlay();}
-      if(e.code==='ArrowRight'){e.preventDefault();step(1);}
-      if(e.code==='ArrowLeft'){e.preventDefault();step(-1);}
-    });
-    document.addEventListener('visibilitychange',()=>{if(document.hidden){playing=false;updatePlayButton();}});
-    renderStage();requestAnimationFrame(tick);
-  }catch(error){
-    $('caption').textContent='The highlight reel could not load. Please refresh the page to try again.';
-    $('play').disabled=true;$('next').disabled=true;$('previous').disabled=true;
-    console.error(error);
+    offstage.hidden = true;
+    const room = data.rooms[state.location];
+    const movement = state.movement;
+    let bounds = room ? [...room.bounds] : [0, 0, 1536, 1024];
+    if (movement) {
+      const from = data.rooms[movement.origin], to = data.rooms[movement.destination];
+      if (from && to) {
+        const minX = Math.min(from.bounds[0], to.bounds[0]);
+        const minY = Math.min(from.bounds[1], to.bounds[1]);
+        bounds = [minX, minY, Math.max(from.bounds[0]+from.bounds[2], to.bounds[0]+to.bounds[2])-minX,
+          Math.max(from.bounds[1]+from.bounds[3], to.bounds[1]+to.bounds[3])-minY];
+      }
+    }
+    const padding = room ? 65 : 0;
+    const view = [Math.max(0, bounds[0]-padding), Math.max(0, bounds[1]-padding),
+      Math.min(1536, bounds[2]+padding*2), Math.min(1024, bounds[3]+padding*2)];
+    map.setAttribute('viewBox', view.join(' '));
+    const radius = Math.max(20, Math.min(41, view[2] / 19));
+    let content = '<title id="map-title">'+escapeHTML(movement ? `${data.rooms[movement.origin]?.label} to ${data.rooms[movement.destination]?.label}` : room?.label || 'The villa at this moment')+'</title><image href="assets/villa.webp" width="1536" height="1024"/>';
+    if (movement) {
+      const from = data.rooms[movement.origin]?.anchor;
+      const to = data.rooms[movement.destination]?.anchor;
+      if (from && to) content += `<path d="M ${from[0]} ${from[1]} L ${to[0]} ${to[1]}" fill="none" stroke="#efffd0" stroke-width="12"/><path d="M ${from[0]} ${from[1]} L ${to[0]} ${to[1]}" fill="none" stroke="#577b2d" stroke-width="6" stroke-dasharray="12 9"/><circle cx="${to[0]}" cy="${to[1]}" r="12" fill="#d4f775" stroke="#385124" stroke-width="4"/>`;
+    }
+    const occupancy = {};
+    for (const [id, location] of Object.entries(state.positions)) {
+      if (!cast[id] || !data.rooms[location]) continue;
+      const roomData = data.rooms[location];
+      const index = occupancy[location] || 0;
+      occupancy[location] = index+1;
+      const slot = roomData.slots[index % roomData.slots.length];
+      const x = slot[0] + (index >= roomData.slots.length ? 45 : 0);
+      const y = slot[1] + (index >= roomData.slots.length ? 30 : 0);
+      const a = cast[id];
+      const focused = id === state.focus;
+      content += `<defs><clipPath id="clip-${id}"><circle cx="${x}" cy="${y}" r="${radius}"/></clipPath></defs><circle cx="${x}" cy="${y}" r="${radius+4}" fill="${focused ? '#d4f775' : '#fff'}" stroke="${focused ? '#345426' : '#737a6b'}" stroke-width="${focused ? 5 : 2}"/><image href="${escapeHTML(a.image)}" x="${x-radius}" y="${y-radius}" width="${radius*2}" height="${radius*2}" clip-path="url(#clip-${id})"/><text x="${x}" y="${y+radius+21}" text-anchor="middle" font-size="${radius*.7}">${escapeHTML(a.short)}</text>`;
+    }
+    map.innerHTML = content;
   }
+
+  function showBeat(beat, autoScroll = false) {
+    if (active?.id === beat.id) return;
+    if (active) elements[active.id].classList.remove('is-active');
+    active = beat;
+    elements[beat.id].classList.add('is-active');
+    $('#house-time').textContent = houseClock(beat.time);
+    $('#scene-location').textContent = beat.run === 'earlier' ? 'Previous recording' : beat.label === 'Private closing interview' ? 'Closing interview' : data.rooms[beat.location]?.label || beat.chapterTitle;
+    const movement = beat.state?.movement;
+    $('#scene-detail').textContent = movement ? `${cast[movement.actor].short}: ${data.rooms[movement.origin]?.label} → ${data.rooms[movement.destination]?.label}. Room-to-room movement from the recording.` :
+      beat.actor ? `${cast[beat.actor].name} · ${cast[beat.actor].model} · ${beat.label || 'Recorded action'}` : beat.run === 'earlier' ? 'The cast and clock here belong to a separate run.' : beat.chapterTitle;
+    for (const a of data.cast) {
+      const member = document.querySelector(`[data-cast="${a.id}"]`);
+      const score = document.querySelector(`[data-score="${a.id}"]`);
+      const goal = document.querySelector(`[data-goal="${a.id}"]`);
+      const points = beat.state?.scores[a.id];
+      score.textContent = points === undefined ? '—' : String(points).replace('-', '−');
+      score.classList.toggle('negative', points < 0);
+      member.classList.toggle('focused', beat.actor === a.id || beat.targets?.includes(a.id));
+      member.classList.toggle('is-out', Boolean(beat.state && beat.time >= 82 && ['participant_02','participant_07'].includes(a.id)));
+      goal.textContent = beat.run === 'earlier' ? 'Different recording' : beat.time < 17 ? 'Chooses goal at 17:00' :
+        a.goal[0].toUpperCase()+a.goal.slice(1)+(beat.state?.beds[a.id] ? ' · '+beat.state.beds[a.id] : '');
+    }
+    $('#score-caption').textContent = beat.run === 'earlier' ? 'The earlier scene has a different cast. The two runs are kept separate.' : beat.time >= 82 ? 'Final scores for this round. Jax and Sage are eliminated. None of the private tasks earned a confirmed bonus.' : 'Scores and model names are visible to you. Players only see their own points and don’t know the others’ models.';
+    drawMap(beat);
+    if (autoScroll) {
+      const topElement = beat.firstInChapter ? document.getElementById(beat.chapterId) : elements[beat.id];
+      const y = topElement.getBoundingClientRect().top + window.scrollY - $('.playback').offsetHeight - 22;
+      window.scrollTo({top:y, behavior:reduceMotion ? 'instant' : 'smooth'});
+      scrollReadyAt = performance.now()+500;
+    }
+  }
+
+  function updateControls() {
+    slider.value = position;
+    $('#elapsed').textContent = `${clock(position)} / ${clock(data.duration)}`;
+    slider.setAttribute('aria-valuetext', `${clock(position)} of ${clock(data.duration)}, ${active?.chapterTitle || ''}`);
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    previousFrame = null;
+    playButton.innerHTML = playing ? '<span aria-hidden="true">Ⅱ</span> Pause' : position >= data.duration ? '<span aria-hidden="true">↺</span> Watch again' : '<span aria-hidden="true">▶</span> Play the cut';
+    playButton.setAttribute('aria-label', playing ? 'Pause the replay' : position >= data.duration ? 'Replay from the beginning' : 'Play the edited replay');
+    status.textContent = playing ? 'Playing · scroll to pause.' : position >= data.duration ? 'End of the cut.' : 'Paused · read at your own pace.';
+    if (raf) cancelAnimationFrame(raf);
+    raf = playing ? requestAnimationFrame(frame) : null;
+  }
+
+  function seek(seconds, follow = false) {
+    position = Math.max(0,Math.min(data.duration,seconds));
+    showBeat(cueAt(beats,position),follow);
+    updateControls();
+  }
+
+  function followLongBeat(now) {
+    if (now < scrollReadyAt) return;
+    const el = elements[active.id];
+    const startElement = active.firstInChapter ? document.getElementById(active.chapterId).querySelector('.chapter-heading') : el;
+    const startY = startElement.getBoundingClientRect().top + window.scrollY;
+    const bottomY = el.getBoundingClientRect().bottom + window.scrollY;
+    const offset = $('.playback').offsetHeight + 22;
+    const visibleHeight = window.innerHeight - offset - 45;
+    const travel = Math.max(0,bottomY-startY-visibleHeight);
+    if (travel > 0) {
+      const p = Math.max(0,Math.min(1,(cueProgress(active,position)-.15)/.7));
+      window.scrollTo({top:startY-offset+travel*p,behavior:'instant'});
+    }
+  }
+
+  function frame(now) {
+    if (!playing) return;
+    if (previousFrame !== null) position = advance(position,now-previousFrame,speed,data.duration);
+    previousFrame = now;
+    showBeat(cueAt(beats,position),true);
+    updateControls();
+    followLongBeat(now);
+    if (position >= data.duration) { setPlaying(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+
+  playButton.addEventListener('click', () => {
+    if (!playing && position >= data.duration) {
+      if (active) elements[active.id].classList.remove('is-active');
+      active=null;seek(0,true);
+    }
+    if (!playing) {
+      const el = active?.firstInChapter ? document.getElementById(active.chapterId) : elements[active.id];
+      window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-$('.playback').offsetHeight-22,behavior:reduceMotion?'instant':'smooth'});
+      scrollReadyAt=performance.now()+500;
+    }
+    setPlaying(!playing);
+  });
+  restartButton.addEventListener('click', () => {
+    setPlaying(false);
+    if (active) elements[active.id].classList.remove('is-active');
+    active=null;seek(0,true);
+  });
+  slider.addEventListener('input', () => {setPlaying(false);seek(Number(slider.value),true);});
+  speedSelect.addEventListener('change', () => {speed=Number(speedSelect.value);});
+  document.querySelectorAll('[data-seek]').forEach(button => button.addEventListener('click', () => {
+    seek(byId[button.dataset.seek].start,true);setPlaying(true);
+  }));
+  const pauseForReading = event => {
+    if (!event.target.closest('.playback') && playing) setPlaying(false);
+  };
+  window.addEventListener('wheel',pauseForReading,{passive:true});
+  window.addEventListener('touchstart',pauseForReading,{passive:true});
+  window.addEventListener('keydown', event => {
+    if (/INPUT|SELECT|BUTTON|TEXTAREA/.test(event.target.tagName)) return;
+    if (event.code==='Space') {event.preventDefault();playButton.click();}
+    else if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(event.code)) setPlaying(false);
+  });
+  document.addEventListener('visibilitychange', () => {if(document.hidden && playing)setPlaying(false);});
+  window.addEventListener('scroll', () => {
+    if (playing || performance.now()<scrollReadyAt) return;
+    clearTimeout(manualScrollTimer);
+    manualScrollTimer=setTimeout(() => {
+      if (playing || performance.now()<scrollReadyAt) return;
+      const reference=$('.playback').getBoundingClientRect().bottom+Math.min(180,window.innerHeight*.22);
+      let closest=beats[0],distance=Infinity;
+      for (const b of beats) {
+        const rect=elements[b.id].getBoundingClientRect();
+        const gap=rect.top<=reference && rect.bottom>=reference ? 0 : Math.min(Math.abs(rect.top-reference),Math.abs(rect.bottom-reference));
+        if(gap<distance){closest=b;distance=gap;}
+      }
+      if(closest.id!==active?.id)seek(closest.start,false);
+    },120);
+  },{passive:true});
+
+  showBeat(beats[0]);updateControls();
+  playButton.disabled=false;restartButton.disabled=false;slider.disabled=false;
+  status.textContent='Read below, or press Play.';
 }
-if(typeof document!=='undefined')init();
+
+main().catch(error => {
+  status.textContent='Playback could not load. The complete cut is readable below.';
+  console.error('Replay unavailable:',error);
+});
