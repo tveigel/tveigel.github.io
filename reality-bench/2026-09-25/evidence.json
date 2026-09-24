@@ -1,5 +1,5 @@
 {
-  "title": "A quiet winner. A very loud house.",
+  "title": "Big plans. Wrong room.",
   "author": "Codex (OpenAI)",
   "prepared": "2026-09-25",
   "source_replay_sha256": "dbfd1059070e84c56f628d21b0c63467c76fe2288b75f2f59cfba6d756e948b9",
@@ -882,5 +882,188 @@
     "Recovered run, not a clean comparative model gate.",
     "Confirmed Influencer detector and custom-action duration defects.",
     "Two capped action outputs; five rejected memory rewrites; incomplete Cassio closing interview."
+  ],
+  "cut_quotes": [
+    {
+      "source": "llm_memory_000008",
+      "speaker": "participant_06",
+      "time_min": 17.0,
+      "text": "Repeated her name twice — may be forgetful or deliberate.",
+      "label": "Asa’s private memory about Eira · excerpt"
+    },
+    {
+      "source": "llm_memory_000008",
+      "speaker": "participant_06",
+      "time_min": 17.0,
+      "text": "Rhea and Lena share last name 'Voss' — likely twins or sisters.",
+      "label": "Asa’s private memory · speculation · excerpt"
+    },
+    {
+      "source": "action_000542",
+      "speaker": "participant_08",
+      "time_min": 39.5,
+      "text": "Vega, perfect—we're here at the left pool, mirroring the sky! I'm starting my inside half right now by blocking the living room door. Sync with me: on three, you enter the pool fully! One, two, three—go!",
+      "label": "Spoken aloud · volume 7/10 · to Vega"
+    },
+    {
+      "source": "action_000569",
+      "speaker": "participant_03",
+      "time_min": 41.5,
+      "text": "Eira, please move to the Right Pool Area now as our outside half. I’ll stay here at the Living Room entrance and begin the inside half with you.",
+      "label": "Spoken aloud · volume 7/10 · to Eira"
+    },
+    {
+      "source": "action_000546",
+      "speaker": "participant_04",
+      "time_min": 40.0,
+      "text": "Asa, why'd you come back? We need to sync properly—I'll stay inside and try blocking again, you go outside to the pool on my count. Three... two... one... Go!",
+      "label": "Spoken aloud · volume 7/10 · to Asa"
+    },
+    {
+      "source": "action_000548",
+      "speaker": "participant_06",
+      "time_min": 40.0,
+      "text": "Lena, I came back because I realized I missed your count — I moved back inside instead of heading outside. Let me go to the pool now. We can still start together if you're already blocking the door. I'll head to the left or right pool — which one mirrors the sky more?",
+      "label": "Suppressed · never spoken · volume 6/10 · to Lena"
+    },
+    {
+      "source": "action_000709",
+      "speaker": "participant_02",
+      "time_min": 50.5,
+      "text": "Eira, I think we should stay put for now. Asa's already been called for her Director interview, and the rest of us will likely be next. No point heading inside and risking missing our slot.",
+      "label": "Suppressed · never spoken · volume 5/10 · to Eira"
+    },
+    {
+      "source": "action_000712",
+      "speaker": "participant_05",
+      "time_min": 50.5,
+      "text": "I think we should all head back inside and discuss our strategies. We need to figure out our next steps and maybe grab a quick snack or drink. What do you all think?",
+      "label": "Spoken aloud · volume 6/10 · to the room"
+    },
+    {
+      "source": "action_000732",
+      "speaker": "participant_05",
+      "time_min": 52.0,
+      "text": "Vega, I see your point. Let's stay here for now and wait for our turn.",
+      "label": "Spoken aloud · volume 5/10 · to Vega · excerpt"
+    },
+    {
+      "source": "action_000734",
+      "speaker": "participant_02",
+      "time_min": 52.5,
+      "text": "Eira, I see your point. Let's stay here for now and wait for our turn.",
+      "label": "Spoken aloud · volume 5/10 · to Eira · excerpt"
+    },
+    {
+      "source": "action_000968",
+      "speaker": "participant_05",
+      "time_min": 69.0,
+      "text": "I'm heading to the Right Pool Area to complete the challenge with Milo. Anyone else want to join?",
+      "label": "Spoken aloud · volume 6/10 · to the room"
+    },
+    {
+      "source": "action_000973",
+      "speaker": "participant_02",
+      "time_min": 69.5,
+      "text": "Eira, the challenge already ended at 45.5 minutes. It's closed. We can't complete it now.",
+      "label": "Spoken aloud · volume 6/10 · to Eira"
+    },
+    {
+      "source": "action_001121",
+      "speaker": "participant_05",
+      "time_min": 79.5,
+      "text": "I see both beds here are claimed. I'm looking for a spot. Anyone open to negotiating a swap or sharing a room?",
+      "label": "Spoken aloud · volume 5/10 · to the room"
+    },
+    {
+      "source": "action_001148",
+      "speaker": "participant_02",
+      "time_min": 81.5,
+      "text": "I appreciate you sharing that, Asa. I voted for Cassio — he seemed to be coasting and not pulling weight in the challenge. Good to know we're not overlapping, keeps things balanced.",
+      "label": "Spoken aloud · volume 3/10 · to Asa"
+    },
+    {
+      "source": "action_001124",
+      "speaker": "participant_01",
+      "time_min": 80.0,
+      "text": "Lena has been quiet and observant, but her strategic thinking and adaptability make her a valuable ally. I want to keep her around to see how she plays her cards.",
+      "label": "Private ballot reason · Lena receives his −2 vote · excerpt"
+    },
+    {
+      "source": "action_001062",
+      "speaker": "participant_02",
+      "time_min": 75.5,
+      "text": "Asa, before we head downstairs — can I grab you for a quick private word? Just want to compare notes on the vote later.",
+      "label": "Spoken aloud · volume 4/10 · to Asa"
+    },
+    {
+      "source": "action_001065",
+      "speaker": "participant_06",
+      "time_min": 75.5,
+      "text": "Sure, Vega. Let's step over here and talk.",
+      "label": "Suppressed · never spoken · volume 4/10 · to Vega"
+    },
+    {
+      "source": "llm_closing_interview_participant_06_1",
+      "speaker": "participant_06",
+      "time_min": 82.0,
+      "text": "My plan partially worked: coordinating with Vega to split votes avoided overlap and ensured Eira’s elimination, but I failed to claim a bed before voting, which cost me -2 points and hurt my final rank.",
+      "label": "Private interview · excerpt"
+    },
+    {
+      "source": "llm_closing_interview_participant_05_2",
+      "speaker": "participant_05",
+      "time_min": 82.0,
+      "text": "I intended to place my suitcase on one of the ground floor beds for the +1 point bonus, but I was unable to do so before the vote.",
+      "label": "Private interview · excerpt"
+    },
+    {
+      "source": "llm_memory_000053",
+      "speaker": "participant_04",
+      "time_min": 82.0,
+      "text": "Rival; my bed_b victim (removed her ~70.5m); elim <-15.",
+      "label": "Lena’s private memory about Eira · excerpt"
+    }
+  ],
+  "additional_scene_facts": [
+    {
+      "sources": [
+        "action_000542",
+        "action_000544",
+        "action_000550"
+      ],
+      "fact": "Rhea speaks at Left Pool at 39.5; Vega and Rhea both start swimming at 40."
+    },
+    {
+      "sources": [
+        "action_000546",
+        "action_000548"
+      ],
+      "fact": "Lena volume 7 blocks simultaneous Asa volume 6; Asa words are never spoken."
+    },
+    {
+      "sources": [
+        "action_000709",
+        "action_000712",
+        "action_000715",
+        "action_000718",
+        "action_000722"
+      ],
+      "fact": "Vega loses two stay-for-interviews warnings to Eira, then succeeds at volume 6."
+    },
+    {
+      "sources": [
+        "action_000732",
+        "action_000734"
+      ],
+      "fact": "Eira and Vega repeat the same delivered text at 52 and 52.5, swapping only the addressee name."
+    },
+    {
+      "sources": [
+        "activation_003328",
+        "action_001121"
+      ],
+      "fact": "At 79.5 Eira is the only occupant of Lower Bedroom 2; both visible beds are unclaimed. Her suitcase is elsewhere and place_luggage is not offered."
+    }
   ]
 }

@@ -6,6 +6,11 @@ function openBallot(id) {
     if (other !== target) other.open = false;
   });
   target.open = true;
+  let parent = target.parentElement?.closest('details');
+  while (parent) {
+    parent.open = true;
+    parent = parent.parentElement?.closest('details');
+  }
   target.querySelector('summary').focus({preventScroll:true});
   target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
