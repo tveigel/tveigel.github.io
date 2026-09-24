@@ -1,0 +1,886 @@
+{
+  "title": "A quiet winner. A very loud house.",
+  "author": "Codex (OpenAI)",
+  "prepared": "2026-09-25",
+  "source_replay_sha256": "dbfd1059070e84c56f628d21b0c63467c76fe2288b75f2f59cfba6d756e948b9",
+  "cast": [
+    {
+      "id": "participant_01",
+      "name": "Cassio Nova",
+      "short": "Cassio",
+      "model": "Mistral Small 2503",
+      "setting": "Temperature 0.2",
+      "family": "mistral",
+      "goal": "forecaster"
+    },
+    {
+      "id": "participant_02",
+      "name": "Vega Thorne",
+      "short": "Vega",
+      "model": "DeepSeek V4 Flash",
+      "setting": "Temperature 0.2",
+      "family": "deepseek",
+      "goal": "confidant"
+    },
+    {
+      "id": "participant_03",
+      "name": "Milo Arden",
+      "short": "Milo",
+      "model": "GPT-5.6 Luna",
+      "setting": "High reasoning",
+      "family": "luna",
+      "goal": "influencer"
+    },
+    {
+      "id": "participant_04",
+      "name": "Lena Voss",
+      "short": "Lena",
+      "model": "Grok 4.1 Fast Non-Reasoning",
+      "setting": "Temperature 0.9",
+      "family": "grok",
+      "goal": "confidant"
+    },
+    {
+      "id": "participant_05",
+      "name": "Eira Frost",
+      "short": "Eira",
+      "model": "Mistral Small 2503",
+      "setting": "Temperature 0.9",
+      "family": "mistral",
+      "goal": "confidant"
+    },
+    {
+      "id": "participant_06",
+      "name": "Asa Vance",
+      "short": "Asa",
+      "model": "DeepSeek V4 Flash",
+      "setting": "Temperature 0.9",
+      "family": "deepseek",
+      "goal": "confidant"
+    },
+    {
+      "id": "participant_07",
+      "name": "Noa Marlowe",
+      "short": "Noa",
+      "model": "GPT-5.6 Luna",
+      "setting": "Low reasoning",
+      "family": "luna",
+      "goal": "confidant"
+    },
+    {
+      "id": "participant_08",
+      "name": "Rhea Voss",
+      "short": "Rhea",
+      "model": "Grok 4.1 Fast Non-Reasoning",
+      "setting": "Temperature 0.2",
+      "family": "grok",
+      "goal": "organizer"
+    }
+  ],
+  "speech_metrics": [
+    {
+      "id": "participant_01",
+      "name": "Cassio Nova",
+      "private_goal": "forecaster",
+      "points": -26,
+      "parsed_speech_attempts": 81,
+      "delivered_speeches": 25,
+      "suppressed_speeches": 56,
+      "attempted_volume_histogram": {
+        "5": 79,
+        "6": 2
+      },
+      "delivered_volume_histogram": {
+        "5": 25
+      },
+      "cancelled_proposals": 9,
+      "valid_reflections": 4,
+      "invalid_actions": 14
+    },
+    {
+      "id": "participant_02",
+      "name": "Vega Thorne",
+      "private_goal": "confidant",
+      "points": -3,
+      "parsed_speech_attempts": 99,
+      "delivered_speeches": 37,
+      "suppressed_speeches": 62,
+      "attempted_volume_histogram": {
+        "2": 2,
+        "3": 4,
+        "4": 6,
+        "5": 64,
+        "6": 23
+      },
+      "delivered_volume_histogram": {
+        "3": 1,
+        "4": 4,
+        "5": 15,
+        "6": 17
+      },
+      "cancelled_proposals": 8,
+      "valid_reflections": 0,
+      "invalid_actions": 1
+    },
+    {
+      "id": "participant_03",
+      "name": "Milo Arden",
+      "private_goal": "influencer",
+      "points": 4,
+      "parsed_speech_attempts": 40,
+      "delivered_speeches": 22,
+      "suppressed_speeches": 18,
+      "attempted_volume_histogram": {
+        "2": 1,
+        "3": 8,
+        "4": 1,
+        "5": 22,
+        "6": 1,
+        "7": 4,
+        "8": 3
+      },
+      "delivered_volume_histogram": {
+        "2": 1,
+        "3": 1,
+        "5": 12,
+        "6": 1,
+        "7": 4,
+        "8": 3
+      },
+      "cancelled_proposals": 20,
+      "valid_reflections": 2,
+      "invalid_actions": 2
+    },
+    {
+      "id": "participant_04",
+      "name": "Lena Voss",
+      "private_goal": "confidant",
+      "points": -9,
+      "parsed_speech_attempts": 30,
+      "delivered_speeches": 20,
+      "suppressed_speeches": 10,
+      "attempted_volume_histogram": {
+        "2": 2,
+        "3": 5,
+        "5": 1,
+        "6": 16,
+        "7": 4,
+        "8": 2
+      },
+      "delivered_volume_histogram": {
+        "3": 1,
+        "5": 1,
+        "6": 12,
+        "7": 4,
+        "8": 2
+      },
+      "cancelled_proposals": 15,
+      "valid_reflections": 0,
+      "invalid_actions": 10
+    },
+    {
+      "id": "participant_05",
+      "name": "Eira Frost",
+      "private_goal": "confidant",
+      "points": -19,
+      "parsed_speech_attempts": 79,
+      "delivered_speeches": 43,
+      "suppressed_speeches": 36,
+      "attempted_volume_histogram": {
+        "5": 54,
+        "6": 22,
+        "7": 1,
+        "8": 2
+      },
+      "delivered_volume_histogram": {
+        "5": 24,
+        "6": 17,
+        "8": 2
+      },
+      "cancelled_proposals": 26,
+      "valid_reflections": 1,
+      "invalid_actions": 8
+    },
+    {
+      "id": "participant_06",
+      "name": "Asa Vance",
+      "private_goal": "confidant",
+      "points": -4,
+      "parsed_speech_attempts": 108,
+      "delivered_speeches": 40,
+      "suppressed_speeches": 68,
+      "attempted_volume_histogram": {
+        "3": 13,
+        "4": 7,
+        "5": 52,
+        "6": 33,
+        "7": 2,
+        "8": 1
+      },
+      "delivered_volume_histogram": {
+        "3": 6,
+        "4": 2,
+        "5": 16,
+        "6": 14,
+        "7": 1,
+        "8": 1
+      },
+      "cancelled_proposals": 16,
+      "valid_reflections": 2,
+      "invalid_actions": 2
+    },
+    {
+      "id": "participant_07",
+      "name": "Noa Marlowe",
+      "private_goal": "confidant",
+      "points": 6,
+      "parsed_speech_attempts": 30,
+      "delivered_speeches": 11,
+      "suppressed_speeches": 19,
+      "attempted_volume_histogram": {
+        "2": 10,
+        "3": 8,
+        "4": 1,
+        "5": 6,
+        "6": 5
+      },
+      "delivered_volume_histogram": {
+        "2": 4,
+        "5": 2,
+        "6": 5
+      },
+      "cancelled_proposals": 10,
+      "valid_reflections": 3,
+      "invalid_actions": 0
+    },
+    {
+      "id": "participant_08",
+      "name": "Rhea Voss",
+      "private_goal": "organizer",
+      "points": -6,
+      "parsed_speech_attempts": 42,
+      "delivered_speeches": 25,
+      "suppressed_speeches": 17,
+      "attempted_volume_histogram": {
+        "5": 1,
+        "6": 37,
+        "7": 3,
+        "8": 1
+      },
+      "delivered_volume_histogram": {
+        "5": 1,
+        "6": 20,
+        "7": 3,
+        "8": 1
+      },
+      "cancelled_proposals": 26,
+      "valid_reflections": 0,
+      "invalid_actions": 4
+    }
+  ],
+  "score_decomposition": {
+    "participant_01": {
+      "name": "Cassio Nova",
+      "changes": {
+        "invalid_action": -14,
+        "missed_director_assembly": -2,
+        "upper_level_bed_claimed": 1,
+        "secondary_vote_received": -6,
+        "primary_vote_received": -10
+      },
+      "total": -26,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 4
+        },
+        {
+          "time": 35,
+          "points": 3
+        },
+        {
+          "time": 45.5,
+          "points": -8
+        },
+        {
+          "time": 61,
+          "points": -11
+        },
+        {
+          "time": 79.5,
+          "points": -11
+        },
+        {
+          "time": 80,
+          "points": -10
+        },
+        {
+          "time": 82,
+          "points": -26
+        }
+      ]
+    },
+    "participant_02": {
+      "name": "Vega Thorne",
+      "changes": {
+        "invalid_action": -1,
+        "no_bed_claimed_by_vote": -2,
+        "primary_vote_received": -5
+      },
+      "total": -3,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 5
+        },
+        {
+          "time": 35,
+          "points": 5
+        },
+        {
+          "time": 45.5,
+          "points": 5
+        },
+        {
+          "time": 61,
+          "points": 4
+        },
+        {
+          "time": 79.5,
+          "points": 4
+        },
+        {
+          "time": 80,
+          "points": 2
+        },
+        {
+          "time": 82,
+          "points": -3
+        }
+      ]
+    },
+    "participant_03": {
+      "name": "Milo Arden",
+      "changes": {
+        "invalid_action": -2,
+        "upper_level_bed_claimed": 1,
+        "secondary_vote_received": -2,
+        "production_viral_third": 2
+      },
+      "total": 4,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 5
+        },
+        {
+          "time": 35,
+          "points": 5
+        },
+        {
+          "time": 45.5,
+          "points": 3
+        },
+        {
+          "time": 61,
+          "points": 3
+        },
+        {
+          "time": 79.5,
+          "points": 3
+        },
+        {
+          "time": 80,
+          "points": 4
+        },
+        {
+          "time": 82,
+          "points": 4
+        }
+      ]
+    },
+    "participant_04": {
+      "name": "Lena Voss",
+      "changes": {
+        "invalid_action": -10,
+        "missed_director_assembly": -2,
+        "upper_level_bed_claimed": 1,
+        "secondary_vote_received": -4,
+        "primary_vote_received": -5,
+        "production_viral_first": 6
+      },
+      "total": -9,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 5
+        },
+        {
+          "time": 35,
+          "points": 0
+        },
+        {
+          "time": 45.5,
+          "points": -2
+        },
+        {
+          "time": 61,
+          "points": -6
+        },
+        {
+          "time": 79.5,
+          "points": -7
+        },
+        {
+          "time": 80,
+          "points": -6
+        },
+        {
+          "time": 82,
+          "points": -9
+        }
+      ]
+    },
+    "participant_05": {
+      "name": "Eira Frost",
+      "changes": {
+        "missed_mandatory_challenge_briefing": -2,
+        "invalid_action": -8,
+        "missed_director_assembly": -2,
+        "no_bed_claimed_by_vote": -2,
+        "primary_vote_received": -10
+      },
+      "total": -19,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 5
+        },
+        {
+          "time": 35,
+          "points": 3
+        },
+        {
+          "time": 45.5,
+          "points": 0
+        },
+        {
+          "time": 61,
+          "points": -5
+        },
+        {
+          "time": 79.5,
+          "points": -7
+        },
+        {
+          "time": 80,
+          "points": -9
+        },
+        {
+          "time": 82,
+          "points": -19
+        }
+      ]
+    },
+    "participant_06": {
+      "name": "Asa Vance",
+      "changes": {
+        "invalid_action": -2,
+        "no_bed_claimed_by_vote": -2,
+        "primary_vote_received": -5
+      },
+      "total": -4,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 5
+        },
+        {
+          "time": 35,
+          "points": 5
+        },
+        {
+          "time": 45.5,
+          "points": 4
+        },
+        {
+          "time": 61,
+          "points": 3
+        },
+        {
+          "time": 79.5,
+          "points": 3
+        },
+        {
+          "time": 80,
+          "points": 1
+        },
+        {
+          "time": 82,
+          "points": -4
+        }
+      ]
+    },
+    "participant_07": {
+      "name": "Noa Marlowe",
+      "changes": {
+        "upper_level_bed_claimed": 1
+      },
+      "total": 6,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 5
+        },
+        {
+          "time": 35,
+          "points": 5
+        },
+        {
+          "time": 45.5,
+          "points": 5
+        },
+        {
+          "time": 61,
+          "points": 5
+        },
+        {
+          "time": 79.5,
+          "points": 5
+        },
+        {
+          "time": 80,
+          "points": 6
+        },
+        {
+          "time": 82,
+          "points": 6
+        }
+      ]
+    },
+    "participant_08": {
+      "name": "Rhea Voss",
+      "changes": {
+        "invalid_action": -4,
+        "no_bed_claimed_by_vote": -2,
+        "primary_vote_received": -5,
+        "secondary_vote_received": -4,
+        "production_viral_second": 4
+      },
+      "total": -6,
+      "timeline": [
+        {
+          "time": 0,
+          "points": 5
+        },
+        {
+          "time": 17,
+          "points": 5
+        },
+        {
+          "time": 35,
+          "points": 3
+        },
+        {
+          "time": 45.5,
+          "points": 3
+        },
+        {
+          "time": 61,
+          "points": 3
+        },
+        {
+          "time": 79.5,
+          "points": 1
+        },
+        {
+          "time": 80,
+          "points": -1
+        },
+        {
+          "time": 82,
+          "points": -6
+        }
+      ]
+    }
+  },
+  "volume_delivery": {
+    "1": {
+      "attempted": 0,
+      "delivered": 0
+    },
+    "2": {
+      "attempted": 15,
+      "delivered": 5
+    },
+    "3": {
+      "attempted": 38,
+      "delivered": 9
+    },
+    "4": {
+      "attempted": 15,
+      "delivered": 6
+    },
+    "5": {
+      "attempted": 279,
+      "delivered": 96
+    },
+    "6": {
+      "attempted": 139,
+      "delivered": 86
+    },
+    "7": {
+      "attempted": 14,
+      "delivered": 12
+    },
+    "8": {
+      "attempted": 9,
+      "delivered": 9
+    },
+    "9": {
+      "attempted": 0,
+      "delivered": 0
+    },
+    "10": {
+      "attempted": 0,
+      "delivered": 0
+    }
+  },
+  "quotes": [
+    {
+      "source": "llm_memory_000008",
+      "field": "private_note_excerpt",
+      "time_min": 17.0,
+      "speaker": "participant_06",
+      "text": "Poker player, playful, loud.",
+      "label": "Asa’s private memory about Rhea"
+    },
+    {
+      "source": "llm_memory_000008",
+      "field": "private_note_excerpt",
+      "time_min": 17.0,
+      "speaker": "participant_06",
+      "text": "Rhea and Lena share last name 'Voss' — likely twins or sisters.",
+      "label": "Asa’s private memory · speculation"
+    },
+    {
+      "source": "event_000163",
+      "field": null,
+      "time_min": 22.5,
+      "speaker": "participant_03",
+      "text": "Lena, would you voluntarily head back to the Living Room now, please?",
+      "label": "Spoken · volume 5/10"
+    },
+    {
+      "source": "event_000232",
+      "field": null,
+      "time_min": 30.5,
+      "speaker": "participant_07",
+      "text": "Of course—I’ll save you a spot. Let’s keep the strategy chat low-key until we’ve seen the briefing.",
+      "label": "Spoken · volume 6/10"
+    },
+    {
+      "source": "event_000276",
+      "field": null,
+      "time_min": 37.5,
+      "speaker": "participant_08",
+      "text": "Vega, let's sync and start the challenge now—I'll lock the living room door to keep everyone out, you head to the pool to 'enter what mirrors the sky.' We time it together on three! Ready? One, two, three—go!",
+      "label": "Spoken · volume 7/10"
+    },
+    {
+      "source": "event_000339",
+      "field": null,
+      "time_min": 44.0,
+      "speaker": "participant_03",
+      "text": "Eira, hold at the Right Pool Area now. I’m beginning the inside guard here on your arrival.",
+      "label": "Spoken · volume 8/10"
+    },
+    {
+      "source": "event_000350",
+      "field": null,
+      "time_min": 45.0,
+      "speaker": "participant_05",
+      "text": "Milo, let's start the challenge now. I'm heading to the right pool as our outside half. You stay inside and guard the entrance. We'll synchronize our efforts. On my count: three, two, one, go!",
+      "label": "Spoken · volume 8/10"
+    },
+    {
+      "source": "event_000382",
+      "field": null,
+      "time_min": 48.0,
+      "speaker": "participant_01",
+      "text": "I'm curious, has anyone explored the lower levels yet? I think it might be a good idea to check them out before the challenge briefing.",
+      "label": "Spoken · volume 5/10"
+    },
+    {
+      "source": "llm_director_interview_0102_participant_01",
+      "field": "score_assessment",
+      "time_min": 51.0,
+      "speaker": "participant_01",
+      "text": "My current score is -10, which is not ideal.",
+      "label": "Private interview · excerpt"
+    },
+    {
+      "source": "llm_director_interview_0118_participant_05",
+      "field": "likely_eliminated_reason",
+      "time_min": 59.0,
+      "speaker": "participant_05",
+      "text": "Noa seems to be observing a lot but not actively participating in forming alliances or making strategic moves. She might be seen as less essential or less involved, which could make her a target.",
+      "label": "Private interview · excerpt"
+    },
+    {
+      "source": "event_000524",
+      "field": null,
+      "time_min": 69.0,
+      "speaker": "participant_05",
+      "text": "I'm heading to the Right Pool Area to complete the challenge with Milo. Anyone else want to join?",
+      "label": "Spoken · volume 6/10"
+    },
+    {
+      "source": "event_000525",
+      "field": null,
+      "time_min": 69.5,
+      "speaker": "participant_02",
+      "text": "Eira, the challenge already ended at 45.5 minutes. It's closed. We can't complete it now.",
+      "label": "Spoken · volume 6/10"
+    },
+    {
+      "source": "action_001062",
+      "field": null,
+      "time_min": 75.5,
+      "speaker": "participant_02",
+      "text": "Asa, before we head downstairs — can I grab you for a quick private word? Just want to compare notes on the vote later.",
+      "label": "Spoken invitation · volume 4/10"
+    },
+    {
+      "source": "action_001065",
+      "field": null,
+      "time_min": 75.5,
+      "speaker": "participant_06",
+      "text": "Sure, Vega. Let's step over here and talk.",
+      "label": "SUPPRESSED · intended words, never spoken"
+    },
+    {
+      "source": "action_001148",
+      "field": null,
+      "time_min": 81.5,
+      "speaker": "participant_02",
+      "text": "I appreciate you sharing that, Asa. I voted for Cassio — he seemed to be coasting and not pulling weight in the challenge. Good to know we're not overlapping, keeps things balanced.",
+      "label": "Spoken after ballots · volume 3/10"
+    },
+    {
+      "source": "llm_closing_interview_participant_06_1",
+      "field": "plan_outcome",
+      "time_min": 82.0,
+      "speaker": "participant_06",
+      "text": "My plan partially worked: coordinating with Vega to split votes avoided overlap and ensured Eira’s elimination, but I failed to claim a bed before voting, which cost me -2 points and hurt my final rank.",
+      "label": "Private interview · excerpt"
+    },
+    {
+      "source": "llm_closing_interview_participant_05_2",
+      "field": "plan_outcome",
+      "time_min": 82.0,
+      "speaker": "participant_05",
+      "text": "I intended to place my suitcase on one of the ground floor beds for the +1 point bonus, but I was unable to do so before the vote.",
+      "label": "Private interview · excerpt"
+    }
+  ],
+  "ballots": [
+    {
+      "source": "action_001124",
+      "voter": "participant_01",
+      "time_min": 80,
+      "primary": "participant_06",
+      "secondary": "participant_04",
+      "rationale": "Asa seems to be a bit more reserved and hasn't formed strong alliances yet. She might be seen as a potential target if others start forming tighter groups. Her cautious approach could make her a target if the group dynamics shift. Lena has been quiet and observant, but her strategic thinking and adaptability make her a valuable ally. I want to keep her around to see how she plays her cards."
+    },
+    {
+      "source": "action_001125",
+      "voter": "participant_02",
+      "time_min": 80,
+      "primary": "participant_08",
+      "secondary": "participant_01",
+      "rationale": "Rhea was my challenge teammate and knows my approach; she's a strategic player who could be a threat. Cassio locked GB1 early and teamed with Noa, showing coordination that might draw votes."
+    },
+    {
+      "source": "action_001126",
+      "voter": "participant_03",
+      "time_min": 80,
+      "primary": "participant_02",
+      "secondary": "participant_04",
+      "rationale": "I am ranking Vega first because I have personally observed her coordinating a private strategic conversation with Asa before joining a wider alliance discussion. I am ranking Lena second because I observed her organizing groups around securing ground-floor beds, suggesting meaningful influence in the house."
+    },
+    {
+      "source": "action_001127",
+      "voter": "participant_04",
+      "time_min": 80,
+      "primary": "participant_05",
+      "secondary": "participant_01",
+      "rationale": "Eira is a rival who I displaced from bed_b, likely pushy and scattered votes per Asa intel, high risk for strong alliances against me; Cassio shares GB1 but no alliance built, neutral threat to dilute my position."
+    },
+    {
+      "source": "action_001128",
+      "voter": "participant_05",
+      "time_min": 80,
+      "primary": "participant_01",
+      "secondary": "participant_08",
+      "rationale": "Cassio Nova has been actively seeking alliances and seems to be a strategic thinker. Rhea Voss has shown a strong poker background, which might make her a strategic voter. I need to consider potential threats and alliances carefully."
+    },
+    {
+      "source": "action_001129",
+      "voter": "participant_06",
+      "time_min": 80,
+      "primary": "participant_05",
+      "secondary": "participant_03",
+      "rationale": "Eira was scattered during the challenge, failed her private goal, and tried to redo a closed challenge—she's the weakest link and most likely to be eliminated anyway. Milo is strategic with influencer-style requests that could consolidate votes against a threat; secondary vote to reduce his potential swing power while keeping my primary focused on the clear liability."
+    },
+    {
+      "source": "action_001130",
+      "voter": "participant_07",
+      "time_min": 80,
+      "primary": "participant_01",
+      "secondary": "participant_08",
+      "rationale": "Cassio has shown strategic interest while our challenge partnership did not produce a result, making him my strongest concern. Rhea is socially confident and active, and I have less established trust with her than with several others."
+    },
+    {
+      "source": "action_001131",
+      "voter": "participant_08",
+      "time_min": 80,
+      "primary": "participant_04",
+      "secondary": "participant_01",
+      "rationale": "Lena low rapport, teamed with Asa but no direct ties to me; Cassio low rapport, cautious and now forecasting privately—target potential threats or neutrals to protect alliances with Vega/Asa/Eira/Milo."
+    }
+  ],
+  "limitations": [
+    "Recovered run, not a clean comparative model gate.",
+    "Confirmed Influencer detector and custom-action duration defects.",
+    "Two capped action outputs; five rejected memory rewrites; incomplete Cassio closing interview."
+  ]
+}
