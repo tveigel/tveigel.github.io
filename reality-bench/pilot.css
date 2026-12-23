@@ -2,6 +2,11 @@
    stay in reading order, independent of scripts and playback. */
 :root {
   --paper: #faf9f3;
+  --clock-column: 62px;
+  --gutter: clamp(16px, 4vw, 26px);
+  --block-gap: clamp(22px, 4vw, 28px);
+  --section-gap: clamp(40px, 6vw, 56px);
+  --text-gap: clamp(15px, 2.4vw, 18px);
   --ink: #191d19;
   --dim: #555b53;
   --rule: #d3d5ca;
@@ -111,10 +116,18 @@ h1 em {
 }
 
 /* Body copy and the recurring house clock */
-.story { width: min(665px, 88%); margin-inline: auto }
+.story { width: min(665px, 90%); margin-inline: auto }
 .lead { padding-top: 45px }
-.story p + p { margin-top: .9em }
-section { margin-top: 52px }
+.story p + p { margin-top: var(--text-gap) }
+.story p, .hero p { text-wrap: pretty }
+section { margin-top: var(--section-gap) }
+section:has(> details:last-child) + section { margin-top: 0 }
+section:has(> details:last-child) + section > .stamp { border-top: 0; padding-top: var(--section-gap) }
+section > :last-child { margin-bottom: 0 }
+section > :is(figure, dl, .overlap, .pull) { margin-block: var(--block-gap) }
+.story section p + .pull, .story .pull + p { margin-top: var(--block-gap) }
+section > .losses { margin-bottom: 0 }
+.losses + details { margin-top: 0; border-top: 0 }
 h2 {
   margin-bottom: 20px;
   font-weight: 720;
@@ -152,9 +165,8 @@ mark { color: inherit; background: linear-gradient(transparent 62%, var(--green)
 .identity {
   display: flex;
   align-items: center;
-  gap: 5%;
-  padding: 18px;
-  margin: 25px 0;
+  gap: var(--gutter);
+  padding: var(--gutter);
   background: var(--tint);
 }
 .identity img { width: 23%; transform: rotate(-2deg); border: 5px solid white; box-shadow: 0 2px 5px #201c1326 }
@@ -166,15 +178,13 @@ mark { color: inherit; background: linear-gradient(transparent 62%, var(--green)
   letter-spacing: -.024em;
   text-wrap: pretty;
 }
-.line { display: flex; align-items: flex-start; gap: 19px; margin: 29px 0 }
-.line img, .receipt img { width: 60px; flex: none; border-radius: 50% }
-.line + .line { margin-top: -5px }
-.private { background: var(--tint); padding: 24px }
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 18px }
+.line img, .receipt img { width: 58px; flex: none; border-radius: 50% }
+.private { background: var(--tint); padding: var(--gutter) }
 .private .label { color: var(--olive) }
-.wide { margin: 26px 0 }
 .villa a { display: block; cursor: zoom-in }
 .villa figcaption { margin-top: 12px; text-align: center }
-details { border-block: 1px solid var(--rule); margin-top: 24px; font-size: 16px }
+details { border-block: 1px solid var(--rule); margin-top: var(--block-gap); font-size: 16px }
 summary {
   list-style: none;
   cursor: pointer;
@@ -185,20 +195,20 @@ summary {
   padding: 13px 0;
 }
 summary::-webkit-details-marker { display: none }
-summary::after { content: "+"; font: 24px/1 var(--mono) }
+summary::after { flex: none; content: "+"; font: 24px/1 var(--mono) }
 details[open] summary::after { content: "−" }
 details ul { padding: 0 0 19px 1.3em }
 details li + li { margin-top: .5em }
 
 /* Action log, physical state and final score */
-.tape { margin: 34px 0 25px; padding: 24px 28px 17px; color: var(--paper); background: #202620 }
+.tape { padding: var(--gutter) var(--gutter) calc(var(--gutter) - 12px); color: var(--paper); background: #202620 }
 .tape figcaption { display: flex; justify-content: space-between; gap: 10px; color: var(--green); margin-bottom: 14px }
 .tape figcaption span + span { font-weight: normal; color: #c3ccbd }
 .tape ol { margin: 0; padding: 0; list-style: none }
 .tape li {
   border-top: 1px solid #444d44;
-  display: flex;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: var(--clock-column) minmax(0, 1fr);
   padding: 12px 0;
   font-size: 17px;
   line-height: 1.4;
@@ -206,15 +216,13 @@ details li + li { margin-top: .5em }
 .tape time { color: #c3ccbd; letter-spacing: 0; font-size: 14px; padding-top: 1px }
 .tape strong { color: var(--green) }
 .payoff { font-weight: 700; font-size: 1.35em; line-height: 1.17; letter-spacing: -.04em }
-.overlap { margin: 27px 0; border-left: 3px solid var(--rule); padding-left: 22px }
-.overlap .line:first-child { margin-top: 0 }
-.overlap .line:last-child { margin-bottom: 0 }
-.room, .receipt { margin: 28px 0 }
+.overlap { display: grid; gap: var(--block-gap); border-left: 3px solid var(--rule); padding-left: calc(var(--gutter) - 3px) }
 .room > div, .receipt dl > div {
   padding: 11px 0;
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  align-items: baseline;
+  gap: 16px;
   border-bottom: 1px solid var(--rule);
   font-size: .94em;
   line-height: 1.4;
@@ -224,8 +232,8 @@ dd { font-weight: 700; font-variant-numeric: tabular-nums }
 .losses dd { font-size: 1.28em; line-height: 1 }
 .losses div:first-child dd { color: var(--red) }
 .losses div:last-child dd { color: var(--olive) }
-.receipt { padding: 28px 32px 13px; background: #ebf5d6 }
-.receipt figcaption { display: flex; gap: 17px; align-items: center; padding-bottom: 20px }
+.receipt { padding: var(--gutter) var(--gutter) calc(var(--gutter) - 11px); background: #ebf5d6 }
+.receipt figcaption { display: flex; gap: 18px; align-items: center; padding-bottom: 20px }
 .receipt strong { font-size: 1.34em; line-height: 1.25; letter-spacing: -.04em }
 .receipt .label { margin: 3px 0 0; color: var(--olive) }
 .receipt dl > div { border-color: #bfc9ac }
@@ -241,14 +249,14 @@ footer p { margin-top: 14px }
 }
 @media (max-width: 795px) {
   .mast { padding: 20px 0 17px }
-  .hero { display: block; padding: 34px 0; max-width: 570px }
+  .wrap { max-width: 570px }
+  .hero { display: block; padding: 34px 0 }
   h1 { font-size: clamp(40px, 12.5vw, 67px) }
   .hero p { margin-top: 18px; max-width: none }
   .casting { margin: 25px auto 0; max-width: 400px }
   .photos figcaption { font-size: clamp(11px, 3.25vw, 14px) }
   .story { max-width: 570px }
   .lead { padding-top: 30px }
-  section { margin-top: 48px }
 }
 @media (max-width: 550px) {
   body { font-size: 17px; line-height: 1.54 }
@@ -261,20 +269,16 @@ footer p { margin-top: 14px }
   h2 { font-size: 33px; margin-bottom: 15px }
   .stamp, .label, .tape figcaption { font-size: 11px }
   .stamp { padding-top: 20px }
-  .line { gap: 12px; margin: 23px 0 }
-  .line img { width: 43px }
-  .identity { padding: 15px; gap: 13px }
+  .line { gap: 12px }
+  .line img, .receipt img { width: 44px }
+  .identity { gap: 14px }
   .identity img { width: 26%; border-width: 3px }
   .identity q, blockquote { font-size: 22px }
-  .private { padding: 18px 13px }
-  .overlap { padding-left: 12px; border-width: 2px }
-  .tape { padding: 18px 15px 9px }
-  .tape li { font-size: 16px; gap: 13px }
+  :root { --clock-column: 51px }
+  .tape li { font-size: 16px }
   .tape time { font-size: 13px }
   .tape figcaption span + span { display: none }
   .room > div, .receipt dl > div { font-size: 16px }
-  .receipt { padding: 19px 18px 10px }
-  .receipt img { width: 50px }
   .receipt figcaption { gap: 12px }
   footer { margin-top: 54px }
 }
@@ -286,15 +290,14 @@ footer p { margin-top: 14px }
 }
 /* The schedule doubles as the article index. */
 section, .schedule { scroll-margin-top: 20px }
-.schedule { margin-top: 30px; padding: 22px 26px 13px; background: var(--tint) }
+.schedule { margin-top: var(--block-gap); padding: var(--gutter) var(--gutter) calc(var(--gutter) - 11px); background: var(--tint) }
 .schedule h2 { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--olive) }
 .schedule h2 span { font-weight: 400; color: var(--dim) }
 .schedule ol, .route ol { padding: 0; margin: 0; list-style: none }
 .schedule a {
   display: grid;
-  grid-template-columns: 3.5em 1fr auto;
+  grid-template-columns: var(--clock-column) 1fr auto;
   align-items: baseline;
-  gap: 10px;
   padding: 11px 0;
   border-top: 1px solid var(--rule);
   font-size: 17px;
@@ -302,27 +305,27 @@ section, .schedule { scroll-margin-top: 20px }
   text-decoration: none;
 }
 .schedule time, .transcript dt { font: 600 14px/1.5 var(--mono); color: var(--olive) }
-.schedule a::after { content: "↓"; color: var(--olive) }
+.schedule a::after { margin-left: 8px; content: "↓"; color: var(--olive) }
 .schedule a:hover span, .schedule a:focus-visible span { text-decoration: underline }
 h3 { font-weight: 690; margin: 38px 0 17px; font-size: 1.52em; line-height: 1.16; letter-spacing: -.033em; text-wrap: pretty }
 summary { gap: 12px; line-height: 1.4 }
 .mechanics[open] { padding-bottom: 20px }
-details + p { margin-top: 25px }
-.transcript { margin: 25px 0; border-top: 1px solid var(--rule) }
-.transcript div { display: flex; gap: 20px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--rule) }
+details + p { margin-top: var(--block-gap) }
+.transcript { border-top: 1px solid var(--rule) }
+.transcript div { display: grid; grid-template-columns: var(--clock-column) minmax(0, 1fr); align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--rule) }
 .transcript dd { font: 400 1.15em/1.27 var(--serif); letter-spacing: -.016em }
 #notes .transcript div:last-child dd { font-style: italic }
-.pull { font: 400 1.33em/1.28 var(--serif); letter-spacing: -.02em; padding-left: 21px; border-left: 3px solid #aac769 }
+.pull { font: 400 1.33em/1.28 var(--serif); letter-spacing: -.02em; padding-left: calc(var(--gutter) - 3px); border-left: 3px solid #aac769 }
 .pull .label { font-size: 12px }
-.clue { padding: 25px 29px; margin-block: 26px; border-left: 4px solid var(--olive); background: var(--tint) }
+.clue { padding: var(--gutter); padding-left: calc(var(--gutter) - 3px); border-left: 3px solid var(--olive); background: var(--tint) }
 .clue figcaption { color: var(--olive); margin-bottom: 12px }
 .clue blockquote { font-size: 1.3em }
-.route { margin-block: 25px; padding: 22px 0; border-block: 1px solid var(--rule) }
+.route { padding: var(--gutter) 0; border-block: 1px solid var(--rule) }
 .route ol { display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 17px; line-height: 1.3; font-weight: 600 }
 .route li:not(:last-child)::after { content: "→"; font-weight: 400; margin: 0 .56em; color: var(--dim) }
 .route .detour { color: var(--red) }
 .route p.label { margin-top: 18px }
-.ballots { background: var(--tint); padding: 24px 29px; margin-block: 28px }
+.ballots { background: var(--tint); padding: var(--gutter) }
 .ballots figcaption { font-size: 1.2em; font-weight: 700; line-height: 1.23; letter-spacing: -.03em }
 .ballots table { width: 100%; margin: 13px 0 17px; border-collapse: collapse; font-size: .95em; text-align: left }
 .ballots thead { font: 600 13px/1.4 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .03em }
@@ -331,19 +334,63 @@ details + p { margin-top: 25px }
 .ballots td { font-weight: 650; width: 32% }
 .ballots p { font-size: .94em; line-height: 1.43 }
 @media (max-width: 550px) {
-  .schedule { padding: 17px 15px 7px }
-  .schedule a { grid-template-columns: 3.1em 1fr auto; gap: 6px; font-size: 15px }
+  .schedule a { font-size: 15px; padding-block: 12px }
   .schedule h2 span { font-size: 10px }
   .schedule time, .transcript dt { font-size: 13px }
-  .transcript div { gap: 12px }
-  .pull { padding-left: 14px; font-size: 1.28em }
-  .clue { padding: 18px }
+  .pull { font-size: 1.28em }
   .route ol { font-size: 15px }
   .route li:not(:last-child)::after { margin: 0 .3em }
-  .ballots { padding: 20px 14px }
   .ballots thead { font-size: 11px; letter-spacing: 0 }
   .ballots tbody th { width: 32% }
   .ballots td { width: 34% }
+}
+/* Keep the model visible without inserting extra words into copied dialogue. */
+.duo, blockquote mark, [data-model] { white-space: nowrap }
+[data-model]::after {
+  content: attr(data-model);
+  display: inline-block;
+  margin-left: .3em;
+  vertical-align: .4em;
+  font: 550 clamp(11px, .58em, 14px)/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+  color: #596052;
+  text-transform: none;
+}
+h2 [data-model]::after, .end [data-model]::after { vertical-align: .9em; margin-left: .4em }
+.byline .to { color: var(--dim); font-size: .82em; margin-inline: .24em; font-weight: 400 }
+.tape [data-model]::after { color: #c3ccbd }
+.byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 7px;
+  font: 700 17px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+.byline .label { margin: 0; font-size: 11px }
+.byline [data-model]::after { font-size: 12px; vertical-align: .12em; color: var(--olive); margin-left: .45em }
+.byline .label::before { content: ""; border-left: 1px solid var(--rule); margin-right: 16px }
+.models dl { padding-bottom: 12px }
+.models dl > div {
+  display: grid;
+  grid-template-columns: minmax(85px, 25%) 1fr;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+}
+.models dt { font-weight: 600 }
+.models dd { font-weight: 400; color: var(--dim) }
+@media (max-width: 550px) {
+  .byline { font-size: 16px; row-gap: 2px }
+  .byline .label { flex-basis: 100% }
+  .byline .label::before { content: none }
+  .transcript .byline .label { flex-basis: auto }
+  .line figcaption, .identity figcaption { min-width: 0 }
+  .models dl { font-size: 15px }
+  .ballots td [data-model] { display: inline-block; vertical-align: middle }
+  .ballots td [data-model]::after { display: block; margin: 2px 0 0 }
 }
 @media print {
   .hero { display: block; padding: 20px 0 }
