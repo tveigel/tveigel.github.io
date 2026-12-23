@@ -221,6 +221,9 @@ details li + li { margin-top: .5em }
 }
 .room { border-top: 1px solid var(--rule) }
 dd { font-weight: 700; font-variant-numeric: tabular-nums }
+.losses dd { font-size: 1.28em; line-height: 1 }
+.losses div:first-child dd { color: var(--red) }
+.losses div:last-child dd { color: var(--olive) }
 .receipt { padding: 28px 32px 13px; background: #ebf5d6 }
 .receipt figcaption { display: flex; gap: 17px; align-items: center; padding-bottom: 20px }
 .receipt strong { font-size: 1.34em; line-height: 1.25; letter-spacing: -.04em }
@@ -269,7 +272,6 @@ footer p { margin-top: 14px }
   .tape li { font-size: 16px; gap: 13px }
   .tape time { font-size: 13px }
   .tape figcaption span + span { display: none }
-  mark { white-space: nowrap }
   .room > div, .receipt dl > div { font-size: 16px }
   .receipt { padding: 19px 18px 10px }
   .receipt img { width: 50px }
@@ -282,6 +284,67 @@ footer p { margin-top: 14px }
   .photos figcaption { font-size: 10px }
   .photos figcaption span { font-size: 10px }
 }
+/* The schedule doubles as the article index. */
+section, .schedule { scroll-margin-top: 20px }
+.schedule { margin-top: 30px; padding: 22px 26px 13px; background: var(--tint) }
+.schedule h2 { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--olive) }
+.schedule h2 span { font-weight: 400; color: var(--dim) }
+.schedule ol, .route ol { padding: 0; margin: 0; list-style: none }
+.schedule a {
+  display: grid;
+  grid-template-columns: 3.5em 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+  line-height: 1.38;
+  text-decoration: none;
+}
+.schedule time, .transcript dt { font: 600 14px/1.5 var(--mono); color: var(--olive) }
+.schedule a::after { content: "↓"; color: var(--olive) }
+.schedule a:hover span, .schedule a:focus-visible span { text-decoration: underline }
+h3 { font-weight: 690; margin: 38px 0 17px; font-size: 1.52em; line-height: 1.16; letter-spacing: -.033em; text-wrap: pretty }
+summary { gap: 12px; line-height: 1.4 }
+.mechanics[open] { padding-bottom: 20px }
+details + p { margin-top: 25px }
+.transcript { margin: 25px 0; border-top: 1px solid var(--rule) }
+.transcript div { display: flex; gap: 20px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--rule) }
+.transcript dd { font: 400 1.15em/1.27 var(--serif); letter-spacing: -.016em }
+#notes .transcript div:last-child dd { font-style: italic }
+.pull { font: 400 1.33em/1.28 var(--serif); letter-spacing: -.02em; padding-left: 21px; border-left: 3px solid #aac769 }
+.pull .label { font-size: 12px }
+.clue { padding: 25px 29px; margin-block: 26px; border-left: 4px solid var(--olive); background: var(--tint) }
+.clue figcaption { color: var(--olive); margin-bottom: 12px }
+.clue blockquote { font-size: 1.3em }
+.route { margin-block: 25px; padding: 22px 0; border-block: 1px solid var(--rule) }
+.route ol { display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 17px; line-height: 1.3; font-weight: 600 }
+.route li:not(:last-child)::after { content: "→"; font-weight: 400; margin: 0 .56em; color: var(--dim) }
+.route .detour { color: var(--red) }
+.route p.label { margin-top: 18px }
+.ballots { background: var(--tint); padding: 24px 29px; margin-block: 28px }
+.ballots figcaption { font-size: 1.2em; font-weight: 700; line-height: 1.23; letter-spacing: -.03em }
+.ballots table { width: 100%; margin: 13px 0 17px; border-collapse: collapse; font-size: .95em; text-align: left }
+.ballots thead { font: 600 13px/1.4 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .03em }
+.ballots th, .ballots td { padding: 10px 0; border-bottom: 1px solid #c9cabe }
+.ballots tbody th { font-weight: 400; width: 36% }
+.ballots td { font-weight: 650; width: 32% }
+.ballots p { font-size: .94em; line-height: 1.43 }
+@media (max-width: 550px) {
+  .schedule { padding: 17px 15px 7px }
+  .schedule a { grid-template-columns: 3.1em 1fr auto; gap: 6px; font-size: 15px }
+  .schedule h2 span { font-size: 10px }
+  .schedule time, .transcript dt { font-size: 13px }
+  .transcript div { gap: 12px }
+  .pull { padding-left: 14px; font-size: 1.28em }
+  .clue { padding: 18px }
+  .route ol { font-size: 15px }
+  .route li:not(:last-child)::after { margin: 0 .3em }
+  .ballots { padding: 20px 14px }
+  .ballots thead { font-size: 11px; letter-spacing: 0 }
+  .ballots tbody th { width: 32% }
+  .ballots td { width: 34% }
+}
 @media print {
   .hero { display: block; padding: 20px 0 }
   .casting { max-width: 310px; margin: 18px auto 0 }
@@ -290,5 +353,5 @@ footer p { margin-top: 14px }
   figure, dl, h2 { break-inside: avoid }
   h2, .stamp { break-after: avoid }
   section { margin-top: 32px }
-  details, footer div { display: none }
+  .schedule, details, footer div { display: none }
 }
