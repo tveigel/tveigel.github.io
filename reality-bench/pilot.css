@@ -115,6 +115,26 @@ h1 em {
   letter-spacing: -.034em;
 }
 
+/* Introduce the common assignment and the private choice before the cold open. */
+.brief {
+  margin-block: var(--block-gap);
+  border-block: 1px solid var(--rule);
+}
+.brief > div {
+  padding-block: var(--text-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--gutter);
+  align-items: baseline;
+}
+.brief > div + div { border-top: 1px solid var(--rule) }
+.brief dt { font-weight: 700; font-size: 1.08em; letter-spacing: -.025em; line-height: 1.28; text-wrap: pretty }
+.brief dd { font-weight: 400; font-size: .94em; line-height: 1.45; text-wrap: pretty }
+@media (max-width: 600px) {
+  .brief > div { grid-template-columns: 1fr; gap: 6px }
+  .brief dd { font-size: 1em }
+}
+
 /* Body copy and the recurring house clock */
 .story { width: min(665px, 90%); margin-inline: auto }
 .lead { padding-top: 45px }
