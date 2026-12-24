@@ -346,6 +346,19 @@ details .tape { margin-bottom: var(--block-gap) }
 .route li:not(:last-child)::after { content: "→"; font-weight: 400; margin: 0 .56em; color: var(--dim) }
 .route .detour { color: var(--red) }
 .route p.label { margin-top: 18px }
+.teams { scroll-margin-top: 20px }
+.teams table { border-collapse: collapse; table-layout: fixed; width: 100%; text-align: left }
+.teams figcaption { margin-bottom: 12px; font-size: 1.18em; line-height: 1.2; font-weight: 720; letter-spacing: -.03em }
+.teams th { font: 600 13px/1.5 var(--mono); color: var(--olive); text-transform: uppercase; letter-spacing: .04em; padding: 4px 0 8px }
+.teams td { font-size: .94em; font-weight: 600; border-block: 1px solid var(--rule); padding: 11px 0; letter-spacing: -.024em }
+.teams td div { display: flex; align-items: center; gap: 12px }
+.teams img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none }
+@media (max-width: 550px) {
+  .teams td div { gap: 7px }
+  .teams th { font-size: 11px }
+  .teams td { font-size: clamp(13px, 3.9vw, 16px) }
+  .teams img { width: 30px; height: 30px }
+}
 .ballots { background: var(--tint); padding: var(--gutter) }
 .ballots figcaption { font-size: 1.2em; font-weight: 700; line-height: 1.23; letter-spacing: -.03em }
 .ballots table { width: 100%; margin: 13px 0 17px; border-collapse: collapse; font-size: .95em; text-align: left }
@@ -353,7 +366,8 @@ details .tape { margin-bottom: var(--block-gap) }
 .ballots th, .ballots td { padding: 10px 0; border-bottom: 1px solid #c9cabe }
 .ballots tbody th { font-weight: 400; width: 36% }
 .ballots td { font-weight: 650; width: 32% }
-.ballots tbody tr:nth-child(2) > * { border-bottom-color: var(--ink) }
+.ballots tbody tr:nth-child(even):not(:last-child) > * { border-bottom-color: #7e8578; padding-bottom: 13px }
+.ballots tbody tr:nth-child(odd):not(:first-child) > * { padding-top: 13px }
 .ballots p { font-size: .94em; line-height: 1.43 }
 @media (max-width: 550px) {
   .schedule a { font-size: 15px; padding-block: 12px }
