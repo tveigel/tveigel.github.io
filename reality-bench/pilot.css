@@ -79,6 +79,7 @@ h1 em {
   letter-spacing: -.065em;
 }
 .hero p {
+  text-wrap: balance;
   max-width: 27em;
   margin-top: 24px;
   font-size: clamp(18px, 1.6vw, 21px);
@@ -122,7 +123,7 @@ h1 em {
 .brief > div {
   padding-block: var(--text-gap);
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
   gap: var(--gutter);
   align-items: baseline;
 }
@@ -136,17 +137,17 @@ h1 em {
 
 /* Body copy and the recurring house clock */
 .story { width: min(665px, 90%); margin-inline: auto }
-.lead { padding-top: 45px }
+.lead { margin-top: 42px }
 .story p + p { margin-top: var(--text-gap) }
-.story p, .hero p { text-wrap: pretty }
+.story p { text-wrap: pretty }
 section { margin-top: var(--section-gap) }
-section:has(> details:last-child) + section { margin-top: 0 }
+section:has(> details:last-child) + section:has(> .stamp) { margin-top: 0 }
 section:has(> details:last-child) + section > .stamp { border-top: 0; padding-top: var(--section-gap) }
 section > :last-child { margin-bottom: 0 }
 section > :is(figure, dl, .overlap, .pull) { margin-block: var(--block-gap) }
 .story section p + .pull, .story .pull + p { margin-top: var(--block-gap) }
-section > .losses { margin-bottom: 0 }
-.losses + details { margin-top: 0; border-top: 0 }
+section > :is(.brief, .losses) { margin-bottom: 0 }
+:is(.brief, .losses, details) + details { margin-top: 0; border-top: 0 }
 h2 {
   margin-bottom: 20px;
   font-weight: 720;
@@ -275,7 +276,7 @@ footer p { margin-top: 14px }
   .casting { margin: 25px auto 0; max-width: 400px }
   .photos figcaption { font-size: clamp(11px, 3.25vw, 14px) }
   .story { max-width: 570px }
-  .lead { padding-top: 30px }
+  .lead { margin-top: 30px }
 }
 @media (max-width: 550px) {
   body { font-size: 17px; line-height: 1.54 }
@@ -309,9 +310,6 @@ footer p { margin-top: 14px }
 }
 /* The schedule doubles as the article index. */
 section, .schedule { scroll-margin-top: 20px }
-.schedule { margin-top: var(--block-gap); padding: var(--gutter) var(--gutter) calc(var(--gutter) - 11px); background: var(--tint) }
-.schedule h2 { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--olive) }
-.schedule h2 span { font-weight: 400; color: var(--dim) }
 .schedule ol, .route ol { padding: 0; margin: 0; list-style: none }
 .schedule a {
   display: grid;
@@ -333,7 +331,9 @@ details + p { margin-top: var(--block-gap) }
 .transcript { border-top: 1px solid var(--rule) }
 .transcript div { display: grid; grid-template-columns: var(--clock-column) minmax(0, 1fr); align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--rule) }
 .transcript dd { font: 400 1.15em/1.27 var(--serif); letter-spacing: -.016em }
-#notes .transcript div:last-child dd { font-style: italic }
+#house .transcript dd { font-style: italic }
+.transcript .cue dd { font: 500 .9em/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--dim) }
+details .tape { margin-bottom: var(--block-gap) }
 .pull { font: 400 1.33em/1.28 var(--serif); letter-spacing: -.02em; padding-left: calc(var(--gutter) - 3px); border-left: 3px solid #aac769 }
 .pull .label { font-size: 12px }
 .clue { padding: var(--gutter); padding-left: calc(var(--gutter) - 3px); border-left: 3px solid var(--olive); background: var(--tint) }
@@ -354,7 +354,6 @@ details + p { margin-top: var(--block-gap) }
 .ballots p { font-size: .94em; line-height: 1.43 }
 @media (max-width: 550px) {
   .schedule a { font-size: 15px; padding-block: 12px }
-  .schedule h2 span { font-size: 10px }
   .schedule time, .transcript dt { font-size: 13px }
   .pull { font-size: 1.28em }
   .route ol { font-size: 15px }
