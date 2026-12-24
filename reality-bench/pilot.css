@@ -214,6 +214,8 @@ summary {
   font-weight: 600;
   padding: 13px 0;
 }
+summary:focus-visible { outline-offset: 3px }
+details[open] > summary { margin-bottom: 8px }
 summary::-webkit-details-marker { display: none }
 summary::after { flex: none; content: "+"; font: 24px/1 var(--mono) }
 details[open] summary::after { content: "−" }
@@ -351,6 +353,7 @@ details .tape { margin-bottom: var(--block-gap) }
 .ballots th, .ballots td { padding: 10px 0; border-bottom: 1px solid #c9cabe }
 .ballots tbody th { font-weight: 400; width: 36% }
 .ballots td { font-weight: 650; width: 32% }
+.ballots tbody tr:nth-child(2) > * { border-bottom-color: var(--ink) }
 .ballots p { font-size: .94em; line-height: 1.43 }
 @media (max-width: 550px) {
   .schedule a { font-size: 15px; padding-block: 12px }
@@ -359,9 +362,11 @@ details .tape { margin-bottom: var(--block-gap) }
   .route ol { font-size: 15px }
   .route li:not(:last-child)::after { margin: 0 .3em }
   .ballots thead { font-size: 11px; letter-spacing: 0 }
-  .ballots table { font-size: clamp(14px, 4vw, 16px) }
-  .ballots tbody th { width: 22% }
-  .ballots td { width: 39% }
+  .ballots { padding-inline: 0; background: none; padding-block: 0 }
+  .ballots table { font-size: clamp(12px, 3.65vw, 16px); letter-spacing: -.024em }
+  .ballots tbody th { width: 35% }
+  .ballots td:nth-child(2) { width: 31% }
+  .ballots td:last-child { width: 34% }
 }
 .player { white-space: nowrap }
 .byline .to { color: var(--dim); font-size: .82em; margin-inline: .24em; font-weight: 400 }
@@ -376,6 +381,35 @@ details .tape { margin-bottom: var(--block-gap) }
 }
 .byline .label { margin: 0; font-size: 11px }
 .byline .label::before { content: ""; border-left: 1px solid var(--rule); margin-right: 16px }
+.roster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 10px;
+  padding: 9px 0 25px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.roster > li { list-style: none; margin: 0 }
+.roster img { width: min(94px, 80%); aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 0 auto 8px }
+@media (max-width: 630px) {
+  .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 15px }
+  .roster img { width: 70px }
+}
+.scores table { margin: 18px 0; border-collapse: collapse; width: 100%; text-align: right; font-variant-numeric: tabular-nums }
+.scores :is(th,td) { border-bottom: 1px solid var(--rule); padding: 10px 5px }
+.scores tr > :first-child { text-align: left; padding-left: 0 }
+.scores tr > :last-child { font-weight: 700; padding-right: 0 }
+.scores thead { font: 600 12px/1.5 var(--mono); text-transform: uppercase; color: var(--dim) }
+.scores tbody th { font-weight: 500 }
+.scores .first { background: #ebf5d6; color: var(--olive) }
+.scores .first th { font-weight: 700 }
+.scores .out td:last-child { color: var(--red) }
+@media (max-width: 560px) {
+  .scores table { font-size: clamp(12px, 3.52vw, 16px); letter-spacing: -.025em }
+  .scores thead { font: 650 clamp(10px, 2.98vw, 13px)/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif }
+  .scores :is(th,td) { padding-inline: 2px }
+}
 .models dl { padding-bottom: 12px }
 .models dl > div {
   display: grid;

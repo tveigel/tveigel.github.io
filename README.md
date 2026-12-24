@@ -1,6 +1,8 @@
 # Timothy Veigel · Reality Bench
 
-The root is a short editorial pilot. It combines recorded scenes from early simulations into one story, with quotes from the contestants. It is not a continuous run or a model leaderboard. Edit `index.html` and `reality-bench/pilot.css`. The story reads in document order without JavaScript. Only extra scoring detail is collapsed. The closing feedback link opens a public GitHub issue form. No analytics or submission code runs on the page. The 1200 × 630 social preview at `reality-bench/assets/pilot.png` is a screenshot of the masthead and hero.
+The homepage is a dramatized pilot with eight contestants and one winner. The dialogue, partnerships, ballots and scores are adapted for the story. Use the archived episodes below for evidence from the original simulations.
+
+Edit `index.html` and `reality-bench/pilot.css`. The story reads in document order without JavaScript. Native disclosure controls hold the cast, timeline and extra details. For scoring changes, check the eight ballots in `#vote` against the score table in `#winner`. Each ballot removes 5 and 2 points from different rivals, for 56 points in total. Add the signed changes in each row to the starting 5 points. The closing feedback link opens a public GitHub issue form. No analytics or submission code runs on the page. The 1200 × 630 social preview at `reality-bench/assets/pilot.png` is a screenshot of the masthead and hero.
 
 ## Archived episodes
 
